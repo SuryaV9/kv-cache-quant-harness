@@ -1,4 +1,3 @@
-@"
 from dataclasses import dataclass
 
 @dataclass
@@ -18,4 +17,3 @@ class ExperimentConfig:
             self.context_lengths = [512, 2048]
         if self.batch_sizes is None:
             self.batch_sizes = [1]
-"@ | Out-File -Encoding utf8 config.py
