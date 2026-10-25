@@ -1,4 +1,4 @@
-"""Sweep with dry-run and real GPU path. GPU-agnostic."""
+"""Sweep with dry-run and real GPU path. GPU-agnostic. Optional quality."""
 import csv
 import time
 from pathlib import Path
@@ -8,6 +8,7 @@ import pynvml
 
 from config import ExperimentConfig
 from runtime import load_model, generate
+from quality import score_niah
 
 def get_gpu_name():
     if torch.cuda.is_available():
@@ -45,6 +46,10 @@ def measure_real(cfg, model, tokenizer, context_len, dtype, batch_size):
     energy_j = (pynvml.nvmlDeviceGetTotalEnergyConsumption(handle) - start_energy) / 1000.0
     peak_gb = torch.cuda.max_memory_allocated() / 1024**3
 
+    quality = None
+    if getattr(cfg, "measure_quality", False) and fitted:
+        quality = score_niah(model, tokenizer, dtype, cfg.cache_backend)
+
     return {
         "model": cfg.model_id,
         "dtype": dtype,
@@ -55,6 +60,7 @@ def measure_real(cfg, model, tokenizer, context_len, dtype, batch_size):
         "latency_s": round(latency, 2),
         "energy_j": round(energy_j, 1),
         "fitted": fitted,
+        "quality_score": quality,
     }
 
 def run_sweep(cfg: ExperimentConfig):
@@ -81,9 +87,10 @@ def run_sweep(cfg: ExperimentConfig):
                         "latency_s": round(1.5 + ctx / 2000, 2),
                         "energy_j": round(200 + ctx / 10, 1),
                         "fitted": True,
+                        "quality_score": 1.0,
                     })
                 else:
-                    print(f"Running {dt} @ {ctx} on {get_gpu_name()}...")
+                    print(f"Running {dt} @ {ctx} batch={bs} on {get_gpu_name()}...")
                     r = measure_real(cfg, model, tokenizer, ctx, dt, bs)
                     results.append(r)
                     print(r)
@@ -100,6 +107,6 @@ def save_csv(results, path="results/sweep.csv"):
     print(f"Saved {path}")
 
 if __name__ == "__main__":
-    cfg = ExperimentConfig(dry_run=True)   # change to False on GPU
+    cfg = ExperimentConfig(dry_run=True)
     res = run_sweep(cfg)
     save_csv(res)

@@ -9,6 +9,7 @@ class ExperimentConfig:
     max_new_tokens: int = 64
     cache_backend: str = "hqq"
     dry_run: bool = True
+    measure_quality: bool = False
 
     def __post_init__(self):
         if self.dtypes is None:
