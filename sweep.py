@@ -1,10 +1,69 @@
-@"
+"""Sweep with dry-run and real GPU path. GPU-agnostic."""
 import csv
+import time
 from pathlib import Path
+
+import torch
+import pynvml
+
 from config import ExperimentConfig
+from runtime import load_model, generate
+
+def get_gpu_name():
+    if torch.cuda.is_available():
+        return torch.cuda.get_device_name(0)
+    return "cpu"
+
+def measure_real(cfg, model, tokenizer, context_len, dtype, batch_size):
+    pynvml.nvmlInit()
+    handle = pynvml.nvmlDeviceGetHandleByIndex(0)
+
+    torch.cuda.reset_peak_memory_stats()
+    torch.cuda.synchronize()
+    start_energy = pynvml.nvmlDeviceGetTotalEnergyConsumption(handle)
+    t0 = time.perf_counter()
+
+    try:
+        generate(
+            model, tokenizer,
+            context_len=context_len,
+            dtype=dtype,
+            max_new_tokens=cfg.max_new_tokens,
+            cache_backend=cfg.cache_backend,
+        )
+        fitted = True
+    except RuntimeError as e:
+        if "out of memory" in str(e).lower():
+            fitted = False
+        else:
+            raise
+    finally:
+        torch.cuda.synchronize()
+
+    latency = time.perf_counter() - t0
+    energy_j = (pynvml.nvmlDeviceGetTotalEnergyConsumption(handle) - start_energy) / 1000.0
+    peak_gb = torch.cuda.max_memory_allocated() / 1024**3
+
+    return {
+        "model": cfg.model_id,
+        "dtype": dtype,
+        "context": context_len,
+        "batch": batch_size,
+        "gpu": get_gpu_name(),
+        "peak_vram_gb": round(peak_gb, 2),
+        "latency_s": round(latency, 2),
+        "energy_j": round(energy_j, 1),
+        "fitted": fitted,
+    }
 
 def run_sweep(cfg: ExperimentConfig):
     results = []
+    model = tokenizer = None
+
+    if not cfg.dry_run:
+        print(f"Loading {cfg.model_id} on {get_gpu_name()}...")
+        model, tokenizer = load_model(cfg.model_id)
+
     for ctx in cfg.context_lengths:
         for dt in cfg.dtypes:
             for bs in cfg.batch_sizes:
@@ -16,13 +75,17 @@ def run_sweep(cfg: ExperimentConfig):
                         "dtype": dt,
                         "context": ctx,
                         "batch": bs,
+                        "gpu": "dry-run",
                         "peak_vram_gb": round(vram, 2),
-                        "latency_s": round(1.5 + ctx/2000, 2),
-                        "energy_j": round(200 + ctx/10, 1),
+                        "latency_s": round(1.5 + ctx / 2000, 2),
+                        "energy_j": round(200 + ctx / 10, 1),
                         "fitted": True,
                     })
                 else:
-                    raise NotImplementedError("Real GPU path comes later")
+                    print(f"Running {dt} @ {ctx} on {get_gpu_name()}...")
+                    r = measure_real(cfg, model, tokenizer, ctx, dt, bs)
+                    results.append(r)
+                    print(r)
     return results
 
 def save_csv(results, path="results/sweep.csv"):
@@ -36,9 +99,6 @@ def save_csv(results, path="results/sweep.csv"):
     print(f"Saved {path}")
 
 if __name__ == "__main__":
-    cfg = ExperimentConfig(dry_run=True)
+    cfg = ExperimentConfig(dry_run=True)   # change to False on GPU
     res = run_sweep(cfg)
     save_csv(res)
-    for r in res:
-        print(r)
-"@ | Out-File -Encoding utf8 sweep.py
