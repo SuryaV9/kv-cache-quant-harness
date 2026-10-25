@@ -1,6 +1,0 @@
-@"
-transformers
-torch
-matplotlib
-pynvml
-"@ | Out-File -Encoding utf8 requirements.txt
