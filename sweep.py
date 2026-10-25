@@ -29,6 +29,7 @@ def measure_real(cfg, model, tokenizer, context_len, dtype, batch_size):
             context_len=context_len,
             dtype=dtype,
             max_new_tokens=cfg.max_new_tokens,
+            batch_size=batch_size,
             cache_backend=cfg.cache_backend,
         )
         fitted = True

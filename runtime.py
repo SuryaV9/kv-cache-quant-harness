@@ -1,4 +1,4 @@
-"""Model loading and generation. Works on any NVIDIA GPU."""
+"""Model loading and generation. GPU-agnostic, supports real batching."""
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -11,15 +11,18 @@ def load_model(model_id: str):
     )
     return model, tokenizer
 
-def make_prompt(tokenizer, n_tokens, device):
+def make_prompt(tokenizer, n_tokens, batch_size, device):
     base = "The quick brown fox jumps over the lazy dog. "
     ids = tokenizer(base, return_tensors="pt").input_ids
     reps = (n_tokens // ids.shape[1]) + 1
-    return ids.repeat(1, reps)[:, :n_tokens].to(device)
+    single = ids.repeat(1, reps)[:, :n_tokens]
+    batched = single.repeat(batch_size, 1)
+    return batched.to(device)
 
-def generate(model, tokenizer, context_len: int, dtype: str, max_new_tokens: int, cache_backend: str = "hqq"):
+def generate(model, tokenizer, context_len: int, dtype: str, max_new_tokens: int,
+             batch_size: int = 1, cache_backend: str = "hqq"):
     device = next(model.parameters()).device
-    inputs = make_prompt(tokenizer, context_len, device)
+    inputs = make_prompt(tokenizer, context_len, batch_size, device)
 
     gen_kwargs = {
         "max_new_tokens": max_new_tokens,
