@@ -1,9 +1,9 @@
-"""Needle-in-a-Haystack with reliable baseline prompting."""
+"""Needle-in-a-Haystack with short-answer prompting and robust scoring."""
 import torch
 
 BASE_NEEDLES = [
     {"needle": "42", "question": "What is the secret number?"},
-    {"needle": "Paris", "question": "What city was mentioned as the capital?"},
+    {"needle": "Paris", "question": "What city was mentioned?"},
     {"needle": "blue", "question": "What color was stated?"},
     {"needle": "7", "question": "How many days were mentioned?"},
     {"needle": "Apollo", "question": "What is the project name?"},
@@ -14,7 +14,7 @@ def build_prompt(needle_info, context_len_tokens, position="late", tokenizer=Non
     filler_ids = tokenizer(filler, return_tensors="pt").input_ids.shape[1]
     repeats = max(1, context_len_tokens // max(filler_ids, 1))
 
-    fact = f"The important fact is that the answer is {needle_info['needle']}. "
+    fact = f"Remember this exactly: the answer is {needle_info['needle']}. "
     if position == "early":
         text = fact + filler * repeats
     else:
@@ -22,14 +22,14 @@ def build_prompt(needle_info, context_len_tokens, position="late", tokenizer=Non
 
     prompt = (
         text
-        + "\n\nBased only on the text above, answer with the exact fact and nothing else.\n"
+        + "\n\nAnswer the question with only the exact value. Do not explain.\n"
         + f"Question: {needle_info['question']}\nAnswer:"
     )
     return prompt
 
 def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
                position: str = "late", cache_backend: str = "hqq",
-               max_new_tokens: int = 32):
+               max_new_tokens: int = 24):
     correct = 0
     device = next(model.parameters()).device
 
@@ -55,9 +55,9 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
         answer = tokenizer.decode(
             out[0][inputs["input_ids"].shape[1]:],
             skip_special_tokens=True,
-        ).strip()
+        ).strip().lower()
 
-        if info["needle"].lower() in answer.lower():
+        if info["needle"].lower() in answer:
             correct += 1
 
     return round(correct / len(BASE_NEEDLES), 3)
