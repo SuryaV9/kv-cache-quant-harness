@@ -1,4 +1,4 @@
-"""Needle-in-a-Haystack with context/position control and optional detailed traces."""
+"""Needle-in-a-Haystack with short-answer forcing and detailed traces."""
 import torch
 
 BASE_NEEDLES = [
@@ -6,7 +6,7 @@ BASE_NEEDLES = [
     {"needle": "Paris", "question": "What city was mentioned?"},
     {"needle": "blue", "question": "What color was stated?"},
     {"needle": "7", "question": "How many days were mentioned?"},
-    {"needle": "Apollo", "question": "What is the project name?"},
+    {"needle": "ZX-999", "question": "What is the special code?"},
 ]
 
 def build_prompt(needle_info, context_len_tokens, position="late", tokenizer=None):
@@ -22,18 +22,14 @@ def build_prompt(needle_info, context_len_tokens, position="late", tokenizer=Non
 
     prompt = (
         text
-        + "\n\nAnswer the question with only the exact value. Do not explain.\n"
+        + "\n\nReply with only the exact answer value. No other words.\n"
         + f"Question: {needle_info['question']}\nAnswer:"
     )
     return prompt
 
 def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
                position: str = "late", cache_backend: str = "hqq",
-               max_new_tokens: int = 24, return_details: bool = False):
-    """
-    Returns quality score in [0, 1].
-    If return_details=True, also returns a list of per-needle dicts.
-    """
+               max_new_tokens: int = 8, return_details: bool = False):
     correct = 0
     details = []
     device = next(model.parameters()).device
@@ -79,4 +75,3 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
     score = round(correct / len(BASE_NEEDLES), 3)
     if return_details:
         return score, details
-    return score
