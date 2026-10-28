@@ -75,3 +75,4 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
     score = round(correct / len(BASE_NEEDLES), 3)
     if return_details:
         return score, details
+    return score
