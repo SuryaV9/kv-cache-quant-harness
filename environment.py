@@ -1,4 +1,6 @@
 """Runtime environment inspection and recommended sweep limits."""
+import sys
+import datetime
 import torch
 
 def inspect_environment():
@@ -17,6 +19,64 @@ def inspect_environment():
             "free_vram_gb": round(free / 1024**3, 2),
         })
     return info
+
+def collect_metadata():
+    """Snapshot the software versions and GPU clock speeds at experiment time.
+
+    All fields are strings or numbers so the result serialises cleanly to JSON.
+    Any field that cannot be read is recorded as None rather than crashing the
+    sweep.
+    """
+    import importlib
+
+    def pkg_version(name):
+        try:
+            return importlib.import_module(name).__version__
+        except Exception:
+            return None
+
+    meta = {
+        "collected_at": datetime.datetime.utcnow().isoformat() + "Z",
+        "python": sys.version.split()[0],
+        "torch": torch.__version__,
+        "cuda_runtime": torch.version.cuda,           # e.g. "12.1"
+        "transformers": pkg_version("transformers"),
+        "pynvml": pkg_version("pynvml"),
+        "gpu_name": None,
+        "driver_version": None,
+        "gpu_sm_clock_mhz": None,
+        "gpu_mem_clock_mhz": None,
+        "total_vram_gb": None,
+        "cudnn_version": None,
+    }
+
+    if torch.cuda.is_available():
+        props = torch.cuda.get_device_properties(0)
+        _, total = torch.cuda.mem_get_info(0)
+        meta["gpu_name"] = props.name
+        meta["total_vram_gb"] = round(total / 1024 ** 3, 2)
+        try:
+            v = torch.backends.cudnn.version()
+            meta["cudnn_version"] = str(v)
+        except Exception:
+            pass
+
+        try:
+            import pynvml
+            pynvml.nvmlInit()
+            handle = pynvml.nvmlDeviceGetHandleByIndex(0)
+            meta["driver_version"] = pynvml.nvmlSystemGetDriverVersion()
+            meta["gpu_sm_clock_mhz"] = pynvml.nvmlDeviceGetClockInfo(
+                handle, pynvml.NVML_CLOCK_SM
+            )
+            meta["gpu_mem_clock_mhz"] = pynvml.nvmlDeviceGetClockInfo(
+                handle, pynvml.NVML_CLOCK_MEM
+            )
+        except Exception:
+            pass  # pynvml unavailable or no GPU — meta fields stay None
+
+    return meta
+
 
 def recommend_contexts(model, dtype="bf16", batch_size=1, mem_fraction=0.75):
     """Suggest context lengths that approach the memory wall on this GPU."""
