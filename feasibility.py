@@ -92,15 +92,18 @@ def normalize_sweep_rows(sys_results):
     } for r in sys_results]
 
 
-def merge_results(sys_rows, qual_rows=None):
-    """Merge systems rows with a separate quality sweep (quality.csv rows).
+def merge_results(sys_rows, qual_rows=None, ppl_rows=None):
+    """Merge systems rows with a separate quality sweep (quality.csv rows)
+    and, optionally, a perplexity sweep (perplexity.csv rows: dtype,
+    context, perplexity).
 
     sys_rows may come from normalize_sweep_rows() (in-memory sweep output)
     or load_systems_csv() (saved CSV) — both use the same 'quality' field.
 
     quality.csv (measured once per dtype/context, no batch dimension) takes
     precedence over any quality already on the systems row — report.py runs
-    the quality sweep separately from the systems sweep.
+    the quality sweep separately from the systems sweep. ppl_rows is purely
+    additive: every row gets a 'perplexity' key (None if not provided).
     """
     merged = [dict(r) for r in sys_rows]
     if qual_rows:
@@ -109,6 +112,9 @@ def merge_results(sys_rows, qual_rows=None):
             q = qmap.get((r["dtype"], r["context"]))
             if q is not None:
                 r["quality"] = q
+    pmap = {(p["dtype"], p["context"]): p["perplexity"] for p in ppl_rows} if ppl_rows else {}
+    for r in merged:
+        r["perplexity"] = pmap.get((r["dtype"], r["context"]))
     return merged
 
 
@@ -208,10 +214,15 @@ def build_summary_table(rows, baseline="bf16", batch=1):
                 "latency_s": r["latency_s"],
                 "decode_tok_per_s": r["decode_tok_per_s"],
                 "quality": r["quality"],
+                "perplexity": r.get("perplexity"),
                 "vram_savings_gb": None,
                 "vram_savings_pct": None,
                 "latency_delta_pct": None,
+                "perplexity_ratio": None,
             }
+            if (r["dtype"] != baseline and base and base.get("perplexity")
+                    and entry["perplexity"] is not None):
+                entry["perplexity_ratio"] = round(entry["perplexity"] / base["perplexity"], 3)
             if (r["dtype"] != baseline and base and base["fitted"] and r["fitted"]
                     and base["peak_vram_gb"] and r["peak_vram_gb"] is not None):
                 savings = base["peak_vram_gb"] - r["peak_vram_gb"]
@@ -227,9 +238,19 @@ def build_summary_table(rows, baseline="bf16", batch=1):
 
 def format_summary_table(table):
     """Fixed-width text rendering of build_summary_table()'s output — no
-    external dependency (e.g. tabulate) needed on a bare cluster venv."""
+    external dependency (e.g. tabulate) needed on a bare cluster venv.
+
+    The perplexity column only appears if at least one row actually has a
+    perplexity value, so callers who never ran the perplexity sweep see the
+    same table as before.
+    """
+    has_ppl = any(r.get("perplexity") is not None for r in table)
+
     headers = ["context", "dtype", "fitted", "vram_gb", "Δvram", "lat_s", "Δlat%", "tok/s", "quality"]
     widths = [8, 6, 7, 8, 7, 7, 7, 7, 7]
+    if has_ppl:
+        headers += ["ppl", "Δppl"]
+        widths += [8, 7]
 
     def fmt(v, w, pct=False):
         if v is None:
@@ -258,6 +279,9 @@ def format_summary_table(table):
             fmt(r["decode_tok_per_s"], widths[7]),
             fmt(r["quality"], widths[8]),
         ]
+        if has_ppl:
+            ratio_pct = (r["perplexity_ratio"] - 1) * 100 if r.get("perplexity_ratio") is not None else None
+            cells += [fmt(r.get("perplexity"), widths[9]), fmt(ratio_pct, widths[10], pct=True)]
         lines.append("  ".join(cells))
     return "\n".join(lines)
 
@@ -286,6 +310,11 @@ def narrative_summary(rows, gpu_name, model_id, baseline="bf16", batch=1):
                               f"({e['vram_savings_pct']:.0f}%) vs BF16")
             if e["quality"] is not None:
                 parts.append(f"NIAH quality {e['quality']:.2f}")
+            if e.get("perplexity") is not None:
+                ppl_txt = f"perplexity {e['perplexity']:.2f}"
+                if e.get("perplexity_ratio") is not None:
+                    ppl_txt += f" ({(e['perplexity_ratio']-1)*100:+.0f}% vs BF16)"
+                parts.append(ppl_txt)
             if e["latency_delta_pct"] is not None:
                 sign = "slower" if e["latency_delta_pct"] > 0 else "faster"
                 parts.append(f"{abs(e['latency_delta_pct']):.0f}% {sign} than BF16")
@@ -307,14 +336,19 @@ def narrative_summary(rows, gpu_name, model_id, baseline="bf16", batch=1):
 # ─────────────────────────────────────────────────────────────────────────
 
 def recommend_dtype(rows, target_context, quality_threshold=None,
-                     metric="vram", batch=1, baseline="bf16"):
+                     max_perplexity_ratio=None, metric="vram", batch=1, baseline="bf16"):
     """Recommend the best dtype for a target context length and (optional)
-    minimum quality score.
+    minimum quality score and/or maximum perplexity ratio vs BF16.
 
     metric: "vram" (default, minimise peak VRAM), "latency" (minimise total
     latency) or "energy" (minimise energy per run). Among dtypes tied on the
     chosen metric, prefer the more aggressively quantized one (int4 > int8 >
     bf16) since it means more headroom for the same resource cost.
+
+    max_perplexity_ratio: e.g. 1.05 rejects any dtype whose perplexity is
+    more than 5% above BF16's at this context. A ratio (not an absolute
+    perplexity) is used because raw perplexity varies by model/passage, so
+    only the relative degradation vs BF16 is comparable across setups.
 
     Returns a dict with the recommendation plus the reasoning and every
     candidate considered, so the decision is auditable rather than a black
@@ -334,6 +368,9 @@ def recommend_dtype(rows, target_context, quality_threshold=None,
     cell_rows = [r for r in rows if r["context"] == ctx and r["batch"] == batch]
     fitted_rows = [r for r in cell_rows if r["fitted"]]
 
+    base_row = next((r for r in cell_rows if r["dtype"] == baseline), None)
+    base_ppl = base_row.get("perplexity") if base_row else None
+
     excluded_for_quality = []
     candidates = fitted_rows
     if quality_threshold is not None:
@@ -347,17 +384,35 @@ def recommend_dtype(rows, target_context, quality_threshold=None,
             else:
                 candidates.append(r)
 
+    excluded_for_perplexity = []
+    if max_perplexity_ratio is not None:
+        kept = []
+        for r in candidates:
+            ppl = r.get("perplexity")
+            if ppl is None or base_ppl is None:
+                excluded_for_perplexity.append({"dtype": r["dtype"], "reason": "perplexity not measured"})
+                continue
+            ratio = ppl / base_ppl
+            if ratio > max_perplexity_ratio:
+                excluded_for_perplexity.append({"dtype": r["dtype"], "perplexity_ratio": round(ratio, 3),
+                                                 "reason": f"perplexity ratio above {max_perplexity_ratio}"})
+            else:
+                kept.append(r)
+        candidates = kept
+
     result = {
         "target_context": target_context,
         "context_used": ctx,
         "exact_context_match": exact,
         "quality_threshold": quality_threshold,
+        "max_perplexity_ratio": max_perplexity_ratio,
         "metric": metric,
         "candidates_considered": [
             {"dtype": r["dtype"], "fitted": r["fitted"], metric_key: r[metric_key],
-             "quality": r["quality"]} for r in cell_rows
+             "quality": r["quality"], "perplexity": r.get("perplexity")} for r in cell_rows
         ],
         "excluded_for_quality": excluded_for_quality,
+        "excluded_for_perplexity": excluded_for_perplexity,
     }
 
     if not fitted_rows:
@@ -371,11 +426,18 @@ def recommend_dtype(rows, target_context, quality_threshold=None,
 
     if not candidates:
         result["recommended_dtype"] = None
+        reasons = []
+        if excluded_for_quality:
+            reasons.append("quality threshold " + str(quality_threshold) + ": " +
+                           ", ".join(f"{e['dtype']}={e.get('quality', 'unmeasured')}" for e in excluded_for_quality))
+        if excluded_for_perplexity:
+            reasons.append("perplexity ratio <= " + str(max_perplexity_ratio) + ": " +
+                           ", ".join(f"{e['dtype']}={e.get('perplexity_ratio', 'unmeasured')}"
+                                     for e in excluded_for_perplexity))
         result["reasoning"] = (
-            f"{len(fitted_rows)} dtype(s) fit at context {ctx} but none met the "
-            f"quality threshold {quality_threshold}: "
-            + ", ".join(f"{e['dtype']}={e.get('quality', 'unmeasured')}" for e in excluded_for_quality)
-            + ". Consider lowering the threshold or using BF16 if it fits."
+            f"{len(fitted_rows)} dtype(s) fit at context {ctx} but none met "
+            + " and ".join(reasons)
+            + ". Consider relaxing the threshold(s) or using BF16 if it fits."
         )
         return result
 
@@ -394,6 +456,8 @@ def recommend_dtype(rows, target_context, quality_threshold=None,
         f"({best[metric_key]:.3f})"
         + (f" and meets the quality threshold ({best['quality']:.3f} >= {quality_threshold})"
            if quality_threshold is not None else "")
+        + (f" and perplexity ratio {round(best['perplexity']/base_ppl, 3)} <= {max_perplexity_ratio}"
+           if max_perplexity_ratio is not None and best.get("perplexity") and base_ppl else "")
         + "."
     )
     if base and base["fitted"] and best["dtype"] != baseline and base.get(metric_key):
@@ -404,9 +468,9 @@ def recommend_dtype(rows, target_context, quality_threshold=None,
         reasoning += " BF16 does not fit at this context."
 
     result["recommended_dtype"] = best["dtype"]
-    result["recommended_row"] = {k: best[k] for k in
+    result["recommended_row"] = {k: best.get(k) for k in
                                   ("dtype", "fitted", "peak_vram_gb", "latency_s",
-                                   "decode_tok_per_s", "quality")}
+                                   "decode_tok_per_s", "quality", "perplexity")}
     result["reasoning"] = reasoning
     return result
 
