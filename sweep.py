@@ -87,21 +87,43 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
             raise
 
     # ── Measured trials ───────────────────────────────────────────────────────
+    # Each trial times two passes so prefill and decode are separated — they
+    # have very different performance profiles (prefill is compute-bound,
+    # decode is memory-bound, and KV-cache quantization mainly affects decode):
+    #   • prefill probe (max_new_tokens=1) → time to first token (TTFT).
+    #   • full pass      (max_new_tokens=N) → total latency; decode time is the
+    #     remainder (total − prefill), covering the other N−1 tokens.
+    # Both passes are greedy (do_sample=False) so the first token is identical
+    # and the subtraction is consistent.  VRAM and energy are measured around
+    # the full pass only, so the short prefill probe does not inflate them.
     latencies, energies, vrams = [], [], []
+    prefill_lat, decode_lat, tok_per_s = [], [], []
     fitted = True
 
+    prefill_kwargs = {**gen_kwargs, "max_new_tokens": 1}
+    decode_tokens = max(cfg.max_new_tokens - 1, 0)
+
     for t in range(n_trials):
-        torch.cuda.reset_peak_memory_stats()
-        torch.cuda.synchronize()
-
         try:
-            e0 = pynvml.nvmlDeviceGetTotalEnergyConsumption(handle)
-        except pynvml.NVMLError:
-            e0 = None
+            # --- prefill probe: time to first token ---
+            torch.cuda.synchronize()
+            tp = time.perf_counter()
+            _run_once(**prefill_kwargs)
+            torch.cuda.synchronize()
+            prefill_s = time.perf_counter() - tp
 
-        t0 = time.perf_counter()
-        try:
+            # --- full pass: VRAM + energy + total latency ---
+            torch.cuda.reset_peak_memory_stats()
+            torch.cuda.synchronize()
+            try:
+                e0 = pynvml.nvmlDeviceGetTotalEnergyConsumption(handle)
+            except pynvml.NVMLError:
+                e0 = None
+
+            t0 = time.perf_counter()
             _run_once(**gen_kwargs)
+            torch.cuda.synchronize()
+            total_s = time.perf_counter() - t0
         except RuntimeError as e:
             if "out of memory" in str(e).lower():
                 torch.cuda.empty_cache()
@@ -109,11 +131,15 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
                 print(f"  OOM on trial {t+1}/{n_trials}")
                 break
             raise
-        finally:
-            torch.cuda.synchronize()
 
-        latencies.append(time.perf_counter() - t0)
+        latencies.append(total_s)
         vrams.append(torch.cuda.max_memory_allocated() / 1024 ** 3)
+
+        decode_s = max(total_s - prefill_s, 0.0)
+        prefill_lat.append(prefill_s)
+        decode_lat.append(decode_s)
+        if decode_s > 0 and decode_tokens > 0:
+            tok_per_s.append(decode_tokens / decode_s)
 
         try:
             e1 = pynvml.nvmlDeviceGetTotalEnergyConsumption(handle)
@@ -127,6 +153,9 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
     lat_mean, lat_std = _stats(latencies)
     eng_mean, eng_std = _stats(valid_energies)
     vrm_mean, vrm_std = _stats(vrams)
+    pre_mean, pre_std = _stats(prefill_lat)
+    dec_mean, dec_std = _stats(decode_lat)
+    tps_mean, tps_std = _stats(tok_per_s)
 
     quality = None
     if cfg.measure_quality and fitted:
@@ -145,10 +174,17 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
         "peak_vram_gb": vrm_mean,
         "latency_s": lat_mean,
         "energy_j": eng_mean,
+        # latency breakdown — prefill (TTFT) vs decode, plus decode throughput
+        "prefill_s": pre_mean,
+        "decode_s": dec_mean,
+        "decode_tok_per_s": tps_mean,
         # standard deviations — new columns
         "peak_vram_std_gb": vrm_std,
         "latency_std_s": lat_std,
         "energy_std_j": eng_std,
+        "prefill_std_s": pre_std,
+        "decode_std_s": dec_std,
+        "decode_tok_per_s_std": tps_std,
         "fitted": fitted,
         "quality_score": quality,
     }
@@ -167,9 +203,15 @@ def _oom_result(cfg, dtype, context_len, batch_size):
         "peak_vram_gb": None,
         "latency_s": None,
         "energy_j": None,
+        "prefill_s": None,
+        "decode_s": None,
+        "decode_tok_per_s": None,
         "peak_vram_std_gb": None,
         "latency_std_s": None,
         "energy_std_j": None,
+        "prefill_std_s": None,
+        "decode_std_s": None,
+        "decode_tok_per_s_std": None,
         "fitted": False,
         "quality_score": None,
     }
@@ -193,6 +235,12 @@ def run_sweep(cfg: ExperimentConfig):
                     # without a GPU.  Std fields are 0 (single synthetic point).
                     base = 6.0 + (ctx / 1024) * 1.5
                     vram = base if dt == "bf16" else base * 0.75
+                    latency = round(1.5 + ctx / 2000, 2)
+                    # prefill grows with context (compute-bound); decode is the
+                    # remainder and yields the synthetic tokens/sec.
+                    prefill = round(0.3 + ctx / 10000, 3)
+                    decode = round(max(latency - prefill, 0.001), 3)
+                    dec_tokens = max(cfg.max_new_tokens - 1, 0)
                     results.append({
                         "model": cfg.model_id,
                         "dtype": dt,
@@ -202,11 +250,17 @@ def run_sweep(cfg: ExperimentConfig):
                         "n_warmup": cfg.n_warmup,
                         "n_trials": cfg.n_trials,
                         "peak_vram_gb": round(vram, 2),
-                        "latency_s": round(1.5 + ctx / 2000, 2),
+                        "latency_s": latency,
                         "energy_j": round(200 + ctx / 10, 1),
+                        "prefill_s": prefill,
+                        "decode_s": decode,
+                        "decode_tok_per_s": round(dec_tokens / decode, 1) if decode > 0 else None,
                         "peak_vram_std_gb": 0.0,
                         "latency_std_s": 0.0,
                         "energy_std_j": 0.0,
+                        "prefill_std_s": 0.0,
+                        "decode_std_s": 0.0,
+                        "decode_tok_per_s_std": 0.0,
                         "fitted": True,
                         "quality_score": 1.0,
                     })
@@ -220,6 +274,8 @@ def run_sweep(cfg: ExperimentConfig):
                     print(
                         f"  vram={r['peak_vram_gb']}±{r['peak_vram_std_gb']} GB  "
                         f"lat={r['latency_s']}±{r['latency_std_s']} s  "
+                        f"prefill={r['prefill_s']}s decode={r['decode_s']}s "
+                        f"({r['decode_tok_per_s']} tok/s)  "
                         f"energy={r['energy_j']}±{r['energy_std_j']} J  "
                         f"fitted={r['fitted']}"
                     )
