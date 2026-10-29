@@ -4,6 +4,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import torch
 
+def _is_oom(e):
+    return "out of memory" in str(e).lower()
+
 from config import ExperimentConfig
 import sweep
 from quality import score_niah_positions
@@ -90,7 +93,14 @@ def generate_report():
     qual_by_position = []  # detailed: dtype, context, position, quality
     for dt in cfg.dtypes:
         for ctx in cfg.context_lengths:
-            scores = score_niah_positions(model, tokenizer, dt, context_len=ctx)
+            try:
+                scores = score_niah_positions(model, tokenizer, dt, context_len=ctx)
+            except RuntimeError as e:
+                if not _is_oom(e):
+                    raise
+                torch.cuda.empty_cache()
+                print(f"  OOM during NIAH at {dt} ctx={ctx} — skipping cell")
+                scores = {"early": None, "middle": None, "late": None, "mean": None}
             qual.append({"dtype": dt, "context": ctx, "quality": scores["mean"]})
             for pos in ("early", "middle", "late"):
                 qual_by_position.append({"dtype": dt, "context": ctx, "position": pos,
@@ -109,7 +119,14 @@ def generate_report():
     ppl = []
     for dt in cfg.dtypes:
         for ctx in cfg.context_lengths:
-            r = compute_perplexity(model, tokenizer, dt, context_len=ctx)
+            try:
+                r = compute_perplexity(model, tokenizer, dt, context_len=ctx)
+            except RuntimeError as e:
+                if not _is_oom(e):
+                    raise
+                torch.cuda.empty_cache()
+                print(f"  OOM during perplexity at {dt} ctx={ctx} — skipping cell")
+                r = {"perplexity": None, "n_tokens": 0, "tiled": None}
             ppl.append({"dtype": dt, "context": ctx, "perplexity": r["perplexity"],
                         "n_tokens": r["n_tokens"], "tiled": r["tiled"]})
             print(dt, ctx, r)
