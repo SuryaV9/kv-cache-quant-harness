@@ -48,7 +48,8 @@ def measure_real(cfg, model, tokenizer, context_len, dtype, batch_size):
 
     quality = None
     if getattr(cfg, "measure_quality", False) and fitted:
-        quality = score_niah(model, tokenizer, dtype, cfg.cache_backend)
+        quality = score_niah(model, tokenizer, dtype, context_len=context_len,
+                             cache_backend=cfg.cache_backend)
 
     return {
         "model": cfg.model_id,
