@@ -121,6 +121,9 @@ def generate_report():
         for ctx in cfg.context_lengths:
             try:
                 r = compute_perplexity(model, tokenizer, dt, context_len=ctx)
+            except ImportError as e:
+                print(f"  cache class unavailable for perplexity at {dt} ctx={ctx} ({e}) — skipping cell")
+                r = {"perplexity": None, "n_tokens": 0, "tiled": None}
             except RuntimeError as e:
                 if not _is_oom(e):
                     raise

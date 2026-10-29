@@ -117,29 +117,36 @@ wretched pilferer who had robbed a farmer's boy of sixpence.
 """.strip()
 
 
-def _get_cache_classes():
-    """Import the Cache classes we need, trying both known locations so this
-    keeps working across the transformers versions this project has run on.
-    Raises ImportError with a clear message if neither location has them."""
+def _get_dynamic_cache_class():
+    """DynamicCache alone — needed for every dtype, so it's imported on its
+    own and never fails just because the quantized-cache classes moved."""
     try:
-        from transformers import DynamicCache, QuantizedCacheConfig
+        from transformers import DynamicCache
     except ImportError:
-        from transformers.cache_utils import DynamicCache, QuantizedCacheConfig
+        from transformers.cache_utils import DynamicCache
+    return DynamicCache
+
+
+def _get_quantized_cache_classes():
+    """Import the quantized-cache classes, trying both known locations so
+    this keeps working across the transformers versions this project has
+    run on. Only called for int8/int4 — never for bf16."""
     try:
-        from transformers import HQQQuantizedCache, QuantoQuantizedCache
+        from transformers import QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
     except ImportError:
-        from transformers.cache_utils import HQQQuantizedCache, QuantoQuantizedCache
-    return DynamicCache, QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
+        from transformers.cache_utils import QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
+    return QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
 
 
 def _make_cache(dtype: str, cache_backend: str = "hqq"):
     """Build the same kind of Cache object generate() would build for this
     dtype, so a direct model(...) forward pass exercises real quantization
     rather than a plain, unquantized DynamicCache."""
-    DynamicCache, QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache = _get_cache_classes()
+    DynamicCache = _get_dynamic_cache_class()
     if dtype.lower() == "bf16":
         return DynamicCache()
     nbits = 8 if dtype.lower() == "int8" else 4
+    QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache = _get_quantized_cache_classes()
     cfg = QuantizedCacheConfig(backend=cache_backend, nbits=nbits)
     cls = HQQQuantizedCache if cache_backend == "hqq" else QuantoQuantizedCache
     return cls(cfg)
