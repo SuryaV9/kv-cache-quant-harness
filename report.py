@@ -8,6 +8,7 @@ from config import ExperimentConfig
 import sweep
 from quality import score_niah
 from runtime import load_model
+from feasibility import normalize_sweep_rows, merge_results, save_feasibility_report
 
 def get_gpu_tag():
     name = torch.cuda.get_device_name(0).lower()
@@ -87,6 +88,14 @@ def generate_report():
 
     title = f"KV-Cache Quantization — {sys_results[0]['gpu']}\n{cfg.model_id}"
     plot_combined(sys_results, qual, out_dir / "combined.png", title)
+
+    print("Feasibility analysis...")
+    merged = merge_results(normalize_sweep_rows(sys_results), qual)
+    save_feasibility_report(
+        merged, gpu_name=sys_results[0]["gpu"], model_id=cfg.model_id,
+        out_dir=out_dir, default_quality_threshold=0.8,
+    )
+
     print("Done →", out_dir)
 
 if __name__ == "__main__":
