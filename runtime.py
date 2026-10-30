@@ -2,6 +2,8 @@
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from config import QUANT_LEVELS
+
 def load_model(model_id: str):
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     model = AutoModelForCausalLM.from_pretrained(
@@ -28,12 +30,11 @@ def generate(model, tokenizer, context_len: int, dtype: str, max_new_tokens: int
         "max_new_tokens": max_new_tokens,
         "do_sample": False,
     }
-    if dtype.lower() in ("int8", "int4"):
-        nbits = 8 if dtype.lower() == "int8" else 4
+    if dtype.lower() in QUANT_LEVELS:
         gen_kwargs["cache_implementation"] = "quantized"
         gen_kwargs["cache_config"] = {
             "backend": cache_backend,
-            "nbits": nbits,
+            "nbits": QUANT_LEVELS[dtype.lower()],
         }
 
     with torch.no_grad():
