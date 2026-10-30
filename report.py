@@ -52,13 +52,23 @@ def get_gpu_tag():
     return "gpu"
 
 def _plot_one(series_by_dtype, colors, ylabel, title, suptitle, out_path, ylim=None):
-    """series_by_dtype: {dtype: [(context, value), ...]}. Skips dtypes with no points."""
+    """series_by_dtype: {dtype: [(context, value), ...] or [(context, value, std), ...]}.
+    A std of None/0, or a missing third element, draws no band for that dtype —
+    quality/perplexity have no std (one measurement per cell, not averaged over
+    trials), so their 2-tuples just plot a plain line. Skips dtypes with no points."""
     fig, ax = plt.subplots(figsize=(7, 4.6))
     for dt, pts in series_by_dtype.items():
         if not pts:
             continue
-        xs, ys = zip(*sorted(pts))
+        pts = sorted(pts)
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        stds = [p[2] if len(p) > 2 and p[2] is not None else 0.0 for p in pts]
         ax.plot(xs, ys, marker="o", color=colors[dt], label=dt.upper(), lw=2)
+        if any(s > 0 for s in stds):
+            lo = [y - s for y, s in zip(ys, stds)]
+            hi = [y + s for y, s in zip(ys, stds)]
+            ax.fill_between(xs, lo, hi, color=colors[dt], alpha=0.15, linewidth=0)
     ax.set_xlabel("Context")
     ax.set_ylabel(ylabel)
     ax.set_title(title)
@@ -79,20 +89,37 @@ def save_plots(sys_results, qual_results, out_dir, title, dtypes, ppl_results=No
     colors = _colors_for(dtypes)
 
     vram_series = {
-        dt: [(int(r["context"]), float(r["peak_vram_gb"])) for r in sys_results
+        dt: [(int(r["context"]), float(r["peak_vram_gb"]),
+              float(r["peak_vram_std_gb"]) if r.get("peak_vram_std_gb") not in (None, "") else None)
+             for r in sys_results
              if r["dtype"] == dt and str(r.get("fitted", "true")).lower() == "true"]
         for dt in dtypes
     }
-    _plot_one(vram_series, colors, "Peak VRAM (GB)", "Peak VRAM (GB)", title,
-              out_dir / "plot_vram.png")
+    _plot_one(vram_series, colors, "Peak VRAM (GB)", "Peak VRAM (GB) (shaded band = ±1 std over trials)",
+              title, out_dir / "plot_vram.png")
 
     energy_series = {
-        dt: [(int(r["context"]), float(r["energy_j"])) for r in sys_results
+        dt: [(int(r["context"]), float(r["energy_j"]),
+              float(r["energy_std_j"]) if r.get("energy_std_j") not in (None, "") else None)
+             for r in sys_results
              if r["dtype"] == dt and str(r.get("fitted", "true")).lower() == "true"]
         for dt in dtypes
     }
-    _plot_one(energy_series, colors, "Energy (J)", "Energy (J)", title,
-              out_dir / "plot_energy.png")
+    _plot_one(energy_series, colors, "Energy (J)", "Energy (J) (shaded band = ±1 std over trials)",
+              title, out_dir / "plot_energy.png")
+
+    # Latency is wall-clock timing — the metric most exposed to real run-to-run
+    # noise (CUDA kernel scheduling, GPU clock/thermal state, OS jitter), so a
+    # confidence band here is the most meaningful of any plot in this report.
+    latency_series = {
+        dt: [(int(r["context"]), float(r["latency_s"]),
+              float(r["latency_std_s"]) if r.get("latency_std_s") not in (None, "") else None)
+             for r in sys_results
+             if r["dtype"] == dt and str(r.get("fitted", "true")).lower() == "true"]
+        for dt in dtypes
+    }
+    _plot_one(latency_series, colors, "Latency (s)", "Total Latency (s) (shaded band = ±1 std over trials)",
+              title, out_dir / "plot_latency.png")
 
     if qual_results:
         quality_series = {
@@ -156,31 +183,32 @@ def generate_report(
 
     if not skip_quality:
         print("Quality sweep (NIAH across early/middle/late positions)...")
-        qual_by_position = []  # detailed: dtype, context, position, quality
+        qual_by_position = []  # detailed: dtype, context, batch, position, quality
         for dt in cfg.dtypes:
             for ctx in cfg.context_lengths:
-                try:
-                    scores = score_niah_positions(model, tokenizer, dt, context_len=ctx,
-                                                   cache_backend=cfg.cache_backend,
-                                                   needles=cfg.needles)
-                except RuntimeError as e:
-                    if not _is_oom(e):
-                        raise
-                    torch.cuda.empty_cache()
-                    print(f"  OOM during NIAH at {dt} ctx={ctx} — skipping cell")
-                    scores = {"early": None, "middle": None, "late": None, "mean": None}
-                qual.append({"dtype": dt, "context": ctx, "quality": scores["mean"]})
-                for pos in ("early", "middle", "late"):
-                    qual_by_position.append({"dtype": dt, "context": ctx, "position": pos,
-                                              "quality": scores[pos]})
-                print(dt, ctx, scores)
+                for b in cfg.batch_sizes:
+                    try:
+                        scores = score_niah_positions(model, tokenizer, dt, context_len=ctx,
+                                                       cache_backend=cfg.cache_backend,
+                                                       needles=cfg.needles, batch_size=b)
+                    except RuntimeError as e:
+                        if not _is_oom(e):
+                            raise
+                        torch.cuda.empty_cache()
+                        print(f"  OOM during NIAH at {dt} ctx={ctx} batch={b} — skipping cell")
+                        scores = {"early": None, "middle": None, "late": None, "mean": None}
+                    qual.append({"dtype": dt, "context": ctx, "batch": b, "quality": scores["mean"]})
+                    for pos in ("early", "middle", "late"):
+                        qual_by_position.append({"dtype": dt, "context": ctx, "batch": b, "position": pos,
+                                                  "quality": scores[pos]})
+                    print(dt, ctx, b, scores)
 
         with open(out_dir / "quality.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["dtype", "context", "quality"])
+            w = csv.DictWriter(f, fieldnames=["dtype", "context", "batch", "quality"])
             w.writeheader(); w.writerows(qual)
 
         with open(out_dir / "quality_by_position.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["dtype", "context", "position", "quality"])
+            w = csv.DictWriter(f, fieldnames=["dtype", "context", "batch", "position", "quality"])
             w.writeheader(); w.writerows(qual_by_position)
 
     if not skip_perplexity:

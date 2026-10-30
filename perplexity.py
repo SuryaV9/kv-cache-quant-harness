@@ -129,28 +129,24 @@ def _get_dynamic_cache_class():
     return DynamicCache
 
 
-def _get_quantized_cache_classes():
-    """Import the quantized-cache classes, trying both known locations so
-    this keeps working across the transformers versions this project has
-    run on. Only called for int8/int4 — never for bf16."""
-    try:
-        from transformers import QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
-    except ImportError:
-        from transformers.cache_utils import QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
-    return QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache
-
-
-def _make_cache(dtype: str, cache_backend: str = "hqq"):
+def _make_cache(model, dtype: str, cache_backend: str = "hqq"):
     """Build the same kind of Cache object generate() would build for this
     dtype, so a direct model(...) forward pass exercises real quantization
-    rather than a plain, unquantized DynamicCache."""
+    rather than a plain, unquantized DynamicCache.
+
+    Mirrors transformers' own GenerationMixin._prepare_cache_for_generation
+    for cache_implementation="quantized": a single QuantizedCache class takes
+    backend + nbits + the text config directly (QuantizedCacheConfig and the
+    separate HQQQuantizedCache/QuantoQuantizedCache classes were removed)."""
     DynamicCache = _get_dynamic_cache_class()
     if dtype.lower() not in QUANT_LEVELS:
         return DynamicCache()
-    QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache = _get_quantized_cache_classes()
-    cfg = QuantizedCacheConfig(backend=cache_backend, nbits=QUANT_LEVELS[dtype.lower()])
-    cls = HQQQuantizedCache if cache_backend == "hqq" else QuantoQuantizedCache
-    return cls(cfg)
+    from transformers.cache_utils import QuantizedCache
+    return QuantizedCache(
+        backend=cache_backend,
+        config=model.config.get_text_config(decoder=True),
+        nbits=QUANT_LEVELS[dtype.lower()],
+    )
 
 
 def compute_perplexity(model, tokenizer, dtype: str, context_len: int = 2048,
@@ -173,7 +169,7 @@ def compute_perplexity(model, tokenizer, dtype: str, context_len: int = 2048,
     ids = ids[:, :max(context_len, window + 1)].to(device)
     total_len = ids.shape[1]
 
-    cache = _make_cache(dtype, cache_backend)
+    cache = _make_cache(model, dtype, cache_backend)
 
     nll_sum = 0.0
     n_tokens = 0

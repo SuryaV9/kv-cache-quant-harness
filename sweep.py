@@ -160,7 +160,7 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
     quality = None
     if cfg.measure_quality and fitted:
         quality = score_niah(model, tokenizer, dtype, context_len=context_len,
-                             cache_backend=cfg.cache_backend)
+                             cache_backend=cfg.cache_backend, batch_size=batch_size)
 
     return {
         "model": cfg.model_id,

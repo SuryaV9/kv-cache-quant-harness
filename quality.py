@@ -65,7 +65,12 @@ def build_prompt(needle_info, context_len_tokens, position="late", tokenizer=Non
 def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
                position: str = "late", cache_backend: str = "hqq",
                max_new_tokens: int = 8, return_details: bool = False,
-               needles: list = None):
+               needles: list = None, batch_size: int = 1):
+    """batch_size repeats each needle's prompt into a batch of identical rows
+    before generating, so the quality sweep exercises the same memory profile
+    (and the same OOM behavior) as the systems sweep at that batch size,
+    instead of silently always running at batch=1 regardless of cfg.batch_sizes.
+    Every row is identical, so only row 0 is scored."""
     needles = needles if needles is not None else BASE_NEEDLES
     correct = 0
     details = []
@@ -73,7 +78,8 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
 
     for info in needles:
         prompt = build_prompt(info, context_len, position, tokenizer)
-        inputs = tokenizer(prompt, return_tensors="pt").to(device)
+        single_ids = tokenizer(prompt, return_tensors="pt").input_ids
+        input_ids = single_ids.repeat(batch_size, 1).to(device)
 
         gen_kwargs = {
             "max_new_tokens": max_new_tokens,
@@ -87,10 +93,10 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
             }
 
         with torch.no_grad():
-            out = model.generate(**inputs, **gen_kwargs)
+            out = model.generate(input_ids, **gen_kwargs)
 
         answer = tokenizer.decode(
-            out[0][inputs["input_ids"].shape[1]:],
+            out[0][input_ids.shape[1]:],
             skip_special_tokens=True,
         ).strip()
 
@@ -118,7 +124,7 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
 def score_niah_positions(model, tokenizer, dtype: str, context_len: int = 2048,
                           cache_backend: str = "hqq", positions=POSITIONS,
                           max_new_tokens: int = 8, return_details: bool = False,
-                          needles: list = None):
+                          needles: list = None, batch_size: int = 1):
     """Run score_niah at each position (default early/middle/late) and return
     both the per-position scores and their mean.
 
@@ -137,12 +143,13 @@ def score_niah_positions(model, tokenizer, dtype: str, context_len: int = 2048,
             s, details = score_niah(model, tokenizer, dtype, context_len=context_len,
                                      position=pos, cache_backend=cache_backend,
                                      max_new_tokens=max_new_tokens, return_details=True,
-                                     needles=needles)
+                                     needles=needles, batch_size=batch_size)
             all_details.extend(details)
         else:
             s = score_niah(model, tokenizer, dtype, context_len=context_len,
                             position=pos, cache_backend=cache_backend,
-                            max_new_tokens=max_new_tokens, needles=needles)
+                            max_new_tokens=max_new_tokens, needles=needles,
+                            batch_size=batch_size)
         scores[pos] = s
     scores["mean"] = round(sum(scores[p] for p in positions) / len(positions), 3)
     if return_details:

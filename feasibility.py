@@ -67,10 +67,13 @@ def load_systems_csv(path):
 
 
 def load_quality_csv(path):
-    """Load a quality.csv saved by report.py (dtype, context, quality)."""
+    """Load a quality.csv saved by report.py (dtype, context, batch, quality).
+    `batch` defaults to 1 for files saved before quality.csv tracked it, so
+    older saved results still load (and only join against batch=1 rows)."""
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
     return [{"dtype": r["dtype"], "context": int(r["context"]),
+              "batch": int(r.get("batch") or 1),
               "quality": _to_float(r["quality"])} for r in rows]
 
 
@@ -100,16 +103,19 @@ def merge_results(sys_rows, qual_rows=None, ppl_rows=None):
     sys_rows may come from normalize_sweep_rows() (in-memory sweep output)
     or load_systems_csv() (saved CSV) — both use the same 'quality' field.
 
-    quality.csv (measured once per dtype/context, no batch dimension) takes
-    precedence over any quality already on the systems row — report.py runs
-    the quality sweep separately from the systems sweep. ppl_rows is purely
-    additive: every row gets a 'perplexity' key (None if not provided).
+    quality.csv (measured once per dtype/context/batch) takes precedence
+    over any quality already on the systems row — report.py runs the
+    quality sweep separately from the systems sweep, but at the same batch
+    size, so a cell that fails to fit at a given batch size correctly has
+    no quality score for that batch rather than borrowing one measured at a
+    different (e.g. batch=1) memory profile. ppl_rows is purely additive:
+    every row gets a 'perplexity' key (None if not provided).
     """
     merged = [dict(r) for r in sys_rows]
     if qual_rows:
-        qmap = {(q["dtype"], q["context"]): q["quality"] for q in qual_rows}
+        qmap = {(q["dtype"], q["context"], q["batch"]): q["quality"] for q in qual_rows}
         for r in merged:
-            q = qmap.get((r["dtype"], r["context"]))
+            q = qmap.get((r["dtype"], r["context"], r["batch"]))
             if q is not None:
                 r["quality"] = q
     pmap = {(p["dtype"], p["context"]): p["perplexity"] for p in ppl_rows} if ppl_rows else {}
