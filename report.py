@@ -213,10 +213,16 @@ def generate_report(
 
     print("Feasibility analysis...")
     merged = merge_results(normalize_sweep_rows(sys_results), qual, ppl)
-    save_feasibility_report(
-        merged, gpu_name=sys_results[0]["gpu"], model_id=cfg.model_id,
-        out_dir=out_dir, default_quality_threshold=quality_threshold,
-    )
+    # save_feasibility_report() filters rows to one batch size at a time, so a
+    # sweep across several batch sizes needs one report per batch — otherwise
+    # every batch but the default (1) is silently dropped to an empty report.
+    for b in cfg.batch_sizes:
+        batch_out_dir = out_dir if len(cfg.batch_sizes) == 1 else out_dir / f"batch{b}"
+        save_feasibility_report(
+            merged, gpu_name=sys_results[0]["gpu"], model_id=cfg.model_id,
+            out_dir=batch_out_dir, default_quality_threshold=quality_threshold,
+            batch=b,
+        )
 
     print("Done →", out_dir)
     return out_dir
