@@ -8,4 +8,5 @@ plots/
 .venv/
 Docs/
 *.slurm
-results_colab/
+results/
+*.zip
