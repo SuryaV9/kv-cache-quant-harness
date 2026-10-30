@@ -51,54 +51,66 @@ def get_gpu_tag():
             return k
     return "gpu"
 
-def plot_combined(sys_results, qual_results, out_path, title, dtypes, ppl_results=None):
-    n_panels = 4 if ppl_results else 3
-    fig, axes = plt.subplots(1, n_panels, figsize=(14 if n_panels == 3 else 18, 4.3))
+def _plot_one(series_by_dtype, colors, ylabel, title, suptitle, out_path, ylim=None):
+    """series_by_dtype: {dtype: [(context, value), ...]}. Skips dtypes with no points."""
+    fig, ax = plt.subplots(figsize=(7, 4.6))
+    for dt, pts in series_by_dtype.items():
+        if not pts:
+            continue
+        xs, ys = zip(*sorted(pts))
+        ax.plot(xs, ys, marker="o", color=colors[dt], label=dt.upper(), lw=2)
+    ax.set_xlabel("Context")
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+    if ylim:
+        ax.set_ylim(*ylim)
+    ax.grid(True, alpha=0.3)
+    ax.legend(fontsize=9)
+    fig.suptitle(suptitle, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+    print("Saved", out_path)
+
+def save_plots(sys_results, qual_results, out_dir, title, dtypes, ppl_results=None):
+    """Save each chart as its own PNG in out_dir, instead of one combined
+    multi-panel image, so each plot can be viewed/shared independently."""
+    out_dir = Path(out_dir)
     colors = _colors_for(dtypes)
 
-    for dt, c in colors.items():
-        pts = [(int(r["context"]), float(r["peak_vram_gb"]))
-               for r in sys_results if r["dtype"] == dt and str(r.get("fitted","true")).lower()=="true"]
-        if pts:
-            xs, ys = zip(*sorted(pts))
-            axes[0].plot(xs, ys, marker="o", color=c, label=dt.upper(), lw=2)
-    axes[0].set_title("Peak VRAM (GB)")
+    vram_series = {
+        dt: [(int(r["context"]), float(r["peak_vram_gb"])) for r in sys_results
+             if r["dtype"] == dt and str(r.get("fitted", "true")).lower() == "true"]
+        for dt in dtypes
+    }
+    _plot_one(vram_series, colors, "Peak VRAM (GB)", "Peak VRAM (GB)", title,
+              out_dir / "plot_vram.png")
 
-    for dt, c in colors.items():
-        pts = [(int(r["context"]), float(r["energy_j"]))
-               for r in sys_results if r["dtype"] == dt and str(r.get("fitted","true")).lower()=="true"]
-        if pts:
-            xs, ys = zip(*sorted(pts))
-            axes[1].plot(xs, ys, marker="o", color=c, label=dt.upper(), lw=2)
-    axes[1].set_title("Energy (J)")
+    energy_series = {
+        dt: [(int(r["context"]), float(r["energy_j"])) for r in sys_results
+             if r["dtype"] == dt and str(r.get("fitted", "true")).lower() == "true"]
+        for dt in dtypes
+    }
+    _plot_one(energy_series, colors, "Energy (J)", "Energy (J)", title,
+              out_dir / "plot_energy.png")
 
-    for dt, c in colors.items():
-        pts = [(int(r["context"]), float(r["quality"]))
-               for r in qual_results if r["dtype"] == dt and r.get("quality") is not None]
-        if pts:
-            xs, ys = zip(*sorted(pts))
-            axes[2].plot(xs, ys, marker="o", color=c, label=dt.upper(), lw=2)
-    axes[2].set_title("NIAH Quality (mean over positions)")
-    axes[2].set_ylim(0, 1.05)
+    if qual_results:
+        quality_series = {
+            dt: [(int(r["context"]), float(r["quality"])) for r in qual_results
+                 if r["dtype"] == dt and r.get("quality") is not None]
+            for dt in dtypes
+        }
+        _plot_one(quality_series, colors, "NIAH quality", "NIAH Quality (mean over positions)",
+                  title, out_dir / "plot_quality.png", ylim=(0, 1.05))
 
     if ppl_results:
-        for dt, c in colors.items():
-            pts = [(int(r["context"]), float(r["perplexity"]))
-                   for r in ppl_results if r["dtype"] == dt and r.get("perplexity") is not None]
-            if pts:
-                xs, ys = zip(*sorted(pts))
-                axes[3].plot(xs, ys, marker="o", color=c, label=dt.upper(), lw=2)
-        axes[3].set_title("Perplexity (lower = better)")
-
-    for ax in axes:
-        ax.set_xlabel("Context")
-        ax.grid(True, alpha=0.3)
-        ax.legend(fontsize=8)
-
-    plt.suptitle(title, fontsize=13)
-    plt.tight_layout()
-    plt.savefig(out_path, dpi=150)
-    print("Saved", out_path)
+        ppl_series = {
+            dt: [(int(r["context"]), float(r["perplexity"])) for r in ppl_results
+                 if r["dtype"] == dt and r.get("perplexity") is not None]
+            for dt in dtypes
+        }
+        _plot_one(ppl_series, colors, "Perplexity", "Perplexity (lower = better)",
+                  title, out_dir / "plot_perplexity.png")
 
 def generate_report(
     model_id="Qwen/Qwen2.5-3B-Instruct",
@@ -196,8 +208,8 @@ def generate_report(
             w.writeheader(); w.writerows(ppl)
 
     title = f"KV-Cache Quantization — {sys_results[0]['gpu']}\n{cfg.model_id}"
-    plot_combined(sys_results, qual, out_dir / "combined.png", title, cfg.dtypes,
-                  ppl_results=ppl if ppl else None)
+    save_plots(sys_results, qual, out_dir, title, cfg.dtypes,
+               ppl_results=ppl if ppl else None)
 
     print("Feasibility analysis...")
     merged = merge_results(normalize_sweep_rows(sys_results), qual, ppl)
