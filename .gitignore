@@ -7,3 +7,5 @@ results/
 plots/
 .venv/
 Docs/
+*.slurm
+results_colab/
