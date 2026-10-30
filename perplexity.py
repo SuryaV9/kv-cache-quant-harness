@@ -34,6 +34,8 @@ a fixed public-domain passage is embedded below. Pass custom text via the
 import math
 import torch
 
+from config import QUANT_LEVELS
+
 # A long enough public-domain passage (~2,500 words) that natural English
 # perplexity can be measured without any download. Repeated/tiled for
 # contexts longer than the passage itself (noted in the return value via
@@ -143,11 +145,10 @@ def _make_cache(dtype: str, cache_backend: str = "hqq"):
     dtype, so a direct model(...) forward pass exercises real quantization
     rather than a plain, unquantized DynamicCache."""
     DynamicCache = _get_dynamic_cache_class()
-    if dtype.lower() == "bf16":
+    if dtype.lower() not in QUANT_LEVELS:
         return DynamicCache()
-    nbits = 8 if dtype.lower() == "int8" else 4
     QuantizedCacheConfig, HQQQuantizedCache, QuantoQuantizedCache = _get_quantized_cache_classes()
-    cfg = QuantizedCacheConfig(backend=cache_backend, nbits=nbits)
+    cfg = QuantizedCacheConfig(backend=cache_backend, nbits=QUANT_LEVELS[dtype.lower()])
     cls = HQQQuantizedCache if cache_backend == "hqq" else QuantoQuantizedCache
     return cls(cfg)
 
