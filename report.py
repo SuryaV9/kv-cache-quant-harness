@@ -44,7 +44,7 @@ def plot_combined(sys_results, qual_results, out_path, title, ppl_results=None):
 
     for dt, c in colors.items():
         pts = [(int(r["context"]), float(r["quality"]))
-               for r in qual_results if r["dtype"] == dt]
+               for r in qual_results if r["dtype"] == dt and r.get("quality") is not None]
         if pts:
             xs, ys = zip(*sorted(pts))
             axes[2].plot(xs, ys, marker="o", color=c, label=dt.upper(), lw=2)
