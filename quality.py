@@ -10,6 +10,8 @@ model can copy a short token back out":
 """
 import torch
 
+from config import QUANT_LEVELS
+
 BASE_NEEDLES = [
     # --- recall: short literal value stated directly ---
     {"needle": "42", "question": "What is the secret number?", "category": "recall"},
@@ -62,12 +64,14 @@ def build_prompt(needle_info, context_len_tokens, position="late", tokenizer=Non
 
 def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
                position: str = "late", cache_backend: str = "hqq",
-               max_new_tokens: int = 8, return_details: bool = False):
+               max_new_tokens: int = 8, return_details: bool = False,
+               needles: list = None):
+    needles = needles if needles is not None else BASE_NEEDLES
     correct = 0
     details = []
     device = next(model.parameters()).device
 
-    for info in BASE_NEEDLES:
+    for info in needles:
         prompt = build_prompt(info, context_len, position, tokenizer)
         inputs = tokenizer(prompt, return_tensors="pt").to(device)
 
@@ -75,12 +79,11 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
             "max_new_tokens": max_new_tokens,
             "do_sample": False,
         }
-        if dtype.lower() in ("int8", "int4"):
-            nbits = 8 if dtype.lower() == "int8" else 4
+        if dtype.lower() in QUANT_LEVELS:
             gen_kwargs["cache_implementation"] = "quantized"
             gen_kwargs["cache_config"] = {
                 "backend": cache_backend,
-                "nbits": nbits,
+                "nbits": QUANT_LEVELS[dtype.lower()],
             }
 
         with torch.no_grad():
@@ -106,7 +109,7 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
             "correct": hit,
         })
 
-    score = round(correct / len(BASE_NEEDLES), 3)
+    score = round(correct / len(needles), 3)
     if return_details:
         return score, details
     return score
@@ -114,7 +117,8 @@ def score_niah(model, tokenizer, dtype: str, context_len: int = 2048,
 
 def score_niah_positions(model, tokenizer, dtype: str, context_len: int = 2048,
                           cache_backend: str = "hqq", positions=POSITIONS,
-                          max_new_tokens: int = 8, return_details: bool = False):
+                          max_new_tokens: int = 8, return_details: bool = False,
+                          needles: list = None):
     """Run score_niah at each position (default early/middle/late) and return
     both the per-position scores and their mean.
 
@@ -132,12 +136,13 @@ def score_niah_positions(model, tokenizer, dtype: str, context_len: int = 2048,
         if return_details:
             s, details = score_niah(model, tokenizer, dtype, context_len=context_len,
                                      position=pos, cache_backend=cache_backend,
-                                     max_new_tokens=max_new_tokens, return_details=True)
+                                     max_new_tokens=max_new_tokens, return_details=True,
+                                     needles=needles)
             all_details.extend(details)
         else:
             s = score_niah(model, tokenizer, dtype, context_len=context_len,
                             position=pos, cache_backend=cache_backend,
-                            max_new_tokens=max_new_tokens)
+                            max_new_tokens=max_new_tokens, needles=needles)
         scores[pos] = s
     scores["mean"] = round(sum(scores[p] for p in positions) / len(positions), 3)
     if return_details:
