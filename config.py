@@ -1,9 +1,13 @@
+"""Configuration dataclasses for kv-cache-quant-harness.
+
+Holds model ids, context lengths, dtypes, and claim definitions
+used by the stress vectors and sweeps.
+"""
 from dataclasses import dataclass, field
+from typing import Optional, List, Dict
 
 # dtype name -> KV-cache bit width. Any dtype string not listed here (e.g.
-# "bf16") is treated as an unquantized, full-precision cache everywhere in
-# the pipeline (runtime.py, quality.py, perplexity.py). To add a new
-# quantization level, add one entry here — no other code changes needed.
+# "bf16") is treated as an unquantized, full-precision cache.
 QUANT_LEVELS = {
     "int8": 8,
     "int4": 4,
@@ -19,13 +23,12 @@ class ExperimentConfig:
     cache_backend: str = "hqq"
     dry_run: bool = True
     measure_quality: bool = False
-    # Custom NIAH needles (list of dicts, see quality.BASE_NEEDLES for the
-    # shape). None uses quality.py's built-in general-purpose set.
     needles: list = None
-    # Reproducibility: throw away the first n_warmup runs (CUDA JIT, cache warm-up),
-    # then measure n_trials independent runs and report mean ± std.
     n_warmup: int = 1
     n_trials: int = 3
+    # New: stress vector mode
+    stress_vector: Optional[str] = None  # name of vector from vectors/
+    shared_prefix_tokens: int = 0        # for prefix-reuse stress
 
     def __post_init__(self):
         if self.dtypes is None:

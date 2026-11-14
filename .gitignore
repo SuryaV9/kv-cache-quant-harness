@@ -1,12 +1,28 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+
+# Jupyter
 .ipynb_checkpoints/
-.env
+
+# Experiment outputs (regenerate locally)
+plots/
 results/
 *.csv
-plots/
+*.log
+trace.json
+dashboard.html
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Optional local env
 .venv/
-Docs/
-*.slurm
-results/
-*.zip
+venv/
+env/
