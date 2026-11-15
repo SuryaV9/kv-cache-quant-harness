@@ -19,17 +19,9 @@ prompt      : single string
 prompts     : list of strings
 prompt_file : text file (one prompt per line)
 prompt_dir  : folder of .txt / .jsonl
-"""
-import datetime
-import json
-import shutil
-import subprocess
-import sys
-from pathlib import Path
-from typing import Optional, List
 
 Each call creates:
-    results/kvstress_YYYYMMDD_HHMMSS_<run_id>/
+    results/kv-cache-quant-harness_YYYYMMDD_HHMMSS_<run_id>/
         baseline/
         profiler/
         ncu_commands.txt
@@ -50,10 +42,12 @@ from typing import Optional, List
 # Prerequisites
 # ---------------------------------------------------------------------------
 
-REQUIRED = ["torch", "transformers", "pandas", "matplotlib", "datasets"]
-OPTIONAL = {
-    "pynvml": "GPU energy / nvidia-smi monitoring",
-}
+# accelerate: load_model() uses device_map="auto", which transformers refuses without it.
+# hqq:        backend of the quantized KV cache (every int8 / int4 cell needs it).
+# pynvml:     sweep.py imports it at module level, so it is not optional in practice.
+REQUIRED = ["torch", "transformers", "accelerate", "pandas", "matplotlib",
+            "datasets", "pynvml", "hqq"]
+OPTIONAL = {}
 
 
 def _check_import(pkg: str) -> bool:
@@ -139,6 +133,7 @@ def run_kv_cache_quant_harness(
     interactive: bool = True,
     dry_run: bool = False,
     run_ncu: bool = True,
+    prompts: Optional[List[str]] = None,
 ) -> Path:
     """
     Single call that:
@@ -159,6 +154,7 @@ def run_kv_cache_quant_harness(
     meta = {
         "model": model,
         "prompt": prompt,
+        "prompts": prompts,
         "prompt_file": prompt_file,
         "prompt_dir": prompt_dir,
         "dry_run": dry_run,
@@ -171,7 +167,7 @@ def run_kv_cache_quant_harness(
     if prompt or prompt_file or prompt_dir or prompts:
         _run_custom(run_dir, prompt, prompt_file, prompt_dir, prompts, model, dry_run, status)
     else:
-        _run_builtin_vectors(run_dir, dry_run, status)
+        _run_builtin_vectors(run_dir, dry_run, status, model)
 
     _write_assessment(run_dir)
     _try_dashboard(run_dir)
@@ -193,23 +189,35 @@ def run_kv_cache_quant_harness(
 
 def _run_custom(run_dir, prompt, prompt_file, prompt_dir, prompts, model, dry_run, status):
     collected = _collect_prompts(prompt, prompt_file, prompt_dir, prompts)
-    (run_dir / "prompts_used.txt").write_text("\n".join(collected))
+    texts = [p["prompt"] if isinstance(p, dict) else p for p in collected]
+    (run_dir / "prompts_used.txt").write_text("\n".join(texts))
+    # Exact record (prompts can contain newlines, which the .txt cannot keep
+    # apart). prompt_eval.py reads this file.
+    (run_dir / "prompts_used.json").write_text(json.dumps(collected, indent=2))
     (run_dir / "model_used.txt").write_text(model)
     print(f"Model: {model}")
     print(f"Custom prompts: {len(collected)}")
-    _call_kvstress(run_dir / "baseline", dry_run)
+    # The prompts are run first: it takes minutes, the vector sweep can take
+    # hours, and this way the prompt results exist even if the sweep is cut off.
+    if dry_run:
+        print("NOTE: dry-run — prompts recorded, not run through the model")
+    else:
+        _call_prompt_eval(run_dir, model)
+    _call_kvstress(run_dir / "baseline", dry_run, model=model)
     if not dry_run:
         _call_profiler(run_dir / "profiler", model)
     _write_ncu_commands(run_dir, status)
 
 
-def _run_builtin_vectors(run_dir, dry_run, status):
+def _run_builtin_vectors(run_dir, dry_run, status, model=None):
     print("No custom prompt — running all built-in stress vectors")
-    _call_kvstress(run_dir / "baseline", dry_run, all_vectors=True)
+    _call_kvstress(run_dir / "baseline", dry_run, all_vectors=True, model=model)
     _write_ncu_commands(run_dir, status)
 
 
-def _collect_prompts(prompt, prompt_file, prompt_dir, prompts=None) -> List[str]:
+def _collect_prompts(prompt, prompt_file, prompt_dir, prompts=None) -> list:
+    """Prompts as a list of strings, or dicts with "prompt" (and optionally
+    "expected", "id", "category") when passed that way through `prompts`."""
     collected = []
     if prompts:
         collected.extend(prompts)
@@ -221,24 +229,52 @@ def _collect_prompts(prompt, prompt_file, prompt_dir, prompts=None) -> List[str]
         for p in Path(prompt_dir).glob("*"):
             if p.suffix in {".txt", ".jsonl", ".md"}:
                 collected.extend(p.read_text().splitlines())
-    return [p.strip() for p in collected if p and p.strip()]
+    out = []
+    for p in collected:
+        if isinstance(p, dict):
+            if str(p.get("prompt", "")).strip():
+                out.append(p)
+        elif p and p.strip():
+            out.append(p.strip())
+    return out
 
 
-def _call_kvstress(dest: Path, dry_run: bool, all_vectors: bool = False):
+def _call_prompt_eval(run_dir: Path, model: str):
+    """Run every supplied prompt with BF16 / INT8 / INT4 caches and score it.
+    Results go to baseline/prompt_results.csv and prompt_scores.json."""
+    cmd = [
+        sys.executable, "prompt_eval.py",
+        "--model", model,
+        "--prompts-json", str(run_dir / "prompts_used.json"),
+        "--out", str(run_dir / "baseline"),
+    ]
+    print(">>>", " ".join(cmd))
+    subprocess.run(cmd, check=False)
+
+
+def _call_kvstress(dest: Path, dry_run: bool, all_vectors: bool = False, model: str = None):
     cmd = [sys.executable, "kvstress.py"]
     if all_vectors:
         cmd.append("--all")
     else:
         cmd.extend(["--vector", "quant_quality_claim"])
     cmd.append("--dry-run" if dry_run else "--real")
+    if model:
+        cmd.extend(["--model", model])
     cmd.append("--dashboard")
     print(">>>", " ".join(cmd))
     subprocess.run(cmd, check=False)
     # Move / copy results into the run folder if they landed in ./results
     src = Path("results")
     if src.exists():
+        dest_abs = dest.resolve()
         for item in src.glob("*"):
-            if item.name.startswith("kvstress_"):
+            # Skip run folders. The old check only skipped "kvstress_*", but run
+            # folders are named "kv-cache-quant-harness_*", so each run copied
+            # itself into its own baseline/ until the path got too long.
+            if item.name.startswith(("kvstress_", "kv-cache-quant-harness_")):
+                continue
+            if item.resolve() in dest_abs.parents or item.resolve() == dest_abs:
                 continue
             target = dest / item.name
             if item.is_dir():
@@ -305,32 +341,20 @@ def run_ncu_separately(run_dir: Path, dtype: str = "int8") -> None:
         return
     from ncu_profile import build_command
     for phase in ("prefill", "decode"):
-        cmd = build_command("quant_quality_claim", phase, dtype)
-        # Force CSV export into the ncu folder
         out = ncu_dir / f"{phase}_{dtype}"
-        full = f"{cmd} --csv --page raw -o {out}"
+        # ncu options go before the program (anything after it is passed to
+        # python). -o writes the .ncu-rep report; the CSV page is printed to
+        # stdout, so that is saved next to it as <phase>_<dtype>.csv.
+        cmd = build_command("quant_quality_claim", phase, dtype,
+                            extra_opts=f"--csv --page raw -o {out}")
         print(f">>> ncu {phase}")
         try:
-            subprocess.run(full, shell=True, check=False, timeout=600)
+            with open(f"{out}.csv", "w") as csv_out:
+                subprocess.run(cmd, shell=True, check=False, timeout=600, stdout=csv_out)
         except Exception as e:
             print(f"NOTE: ncu {phase} skipped ({e})")
     print(f"ncu reports (if any) in {ncu_dir}")
-    from ncu_profile import build_command
-    lines = [
-        "# ncu commands — MANDATORY for the deep-counter view (Run 3)",
-        "# Run these separately; they instrument kernels and distort latency.",
-        "",
-    ]
-    if shutil.which("ncu") is None:
-        lines.append("# WARNING: ncu binary not found in PATH.")
-        lines.append("# Install Nsight Compute and re-run, or execute these commands on a machine that has ncu.")
-        lines.append("")
-    for phase in ("prefill", "decode"):
-        lines.append(f"# {phase}")
-        lines.append(build_command("quant_quality_claim", phase, "int8"))
-        lines.append("")
-    (run_dir / "ncu_commands.txt").write_text("\n".join(lines))
-    print(f"ncu commands written to {run_dir / 'ncu_commands.txt'}")
+    _write_ncu_commands(run_dir, {})
 
 
 def _write_assessment(run_dir: Path):
@@ -370,6 +394,13 @@ def _try_vram_split(run_dir: Path, model_id: str):
               f"prefillΔ={split.get('prefill_delta_mb')} MB, "
               f"decodeΔ={split.get('decode_delta_mb')} MB, "
               f"reserved_unused={split.get('reserved_unused_mb')} MB")
+        # Release the GPU: the ncu pass that follows loads the model again
+        # in a separate process and needs the memory.
+        import gc
+        import torch
+        del model, tok
+        gc.collect()
+        torch.cuda.empty_cache()
     except Exception as e:
         print(f"NOTE: VRAM split skipped ({e})")
 

@@ -16,6 +16,34 @@ import time
 from typing import List, Dict, Optional
 
 
+# nvidia-smi's clocks_throttle_reasons.active is a bitmask (NVML
+# nvmlClocksThrottleReason*). Only these bits mean the GPU is being slowed
+# down. 0x1 (GPU idle), 0x2 (application clock setting), 0x10 (sync boost) and
+# 0x100 (display clock setting) are normal states and are not counted.
+THROTTLE_BITS = {
+    0x04: "sw_power_cap",
+    0x08: "hw_slowdown",
+    0x20: "sw_thermal_slowdown",
+    0x40: "hw_thermal_slowdown",
+    0x80: "hw_power_brake_slowdown",
+}
+
+
+def throttle_reasons(value) -> List[str]:
+    """Names of the real throttle reasons set in a clocks_throttle_reasons
+    value such as "0x0000000000000004". Anything that is not a hex bitmask
+    ("Not Active", "[N/A]", empty, NaN) means no throttling."""
+    try:
+        bits = int(str(value).strip(), 16)
+    except ValueError:
+        return []
+    return [name for bit, name in THROTTLE_BITS.items() if bits & bit]
+
+
+def is_throttled(value) -> bool:
+    return bool(throttle_reasons(value))
+
+
 class SystemMonitor:
     def __init__(self, interval: float = 0.5, device: int = 0):
         self.interval = interval

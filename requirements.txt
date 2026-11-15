@@ -1,5 +1,8 @@
 transformers
 torch
+accelerate
 matplotlib
+pandas
+datasets
 pynvml
 hqq

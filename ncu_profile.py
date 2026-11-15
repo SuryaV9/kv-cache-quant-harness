@@ -22,7 +22,9 @@ PREFILL_METRICS = (
 DECODE_METRICS = PREFILL_METRICS  # same set; different launch selection
 
 
-def build_command(vector: str, phase: str, dtype: str = "bf16") -> str:
+def build_command(vector: str, phase: str, dtype: str = "bf16", extra_opts: str = "") -> str:
+    """extra_opts: additional ncu options. They are placed before `python`,
+    because anything after the program name is passed to the program, not ncu."""
     vec = get_vector(vector)
     model = vec.model_id
     if phase == "prefill":
@@ -39,9 +41,12 @@ def build_command(vector: str, phase: str, dtype: str = "bf16") -> str:
     )
     return (
         f"ncu --target-processes all {launch_ctrl} "
-        f"--kernel-name regex:attention|gemm|fmha|quant "
+        # Quoted: unquoted, the shell treats each | as a pipe and runs
+        # `gemm`, `fmha` and `quant` as separate commands.
+        f"--kernel-name \"regex:attention|gemm|fmha|quant\" "
         f"--metrics {PREFILL_METRICS if phase=='prefill' else DECODE_METRICS} "
-        f"python -c \"{script}\""
+        + (f"{extra_opts} " if extra_opts else "")
+        + f"python -c \"{script}\""
     )
 
 

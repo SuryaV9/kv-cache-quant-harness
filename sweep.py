@@ -21,7 +21,7 @@ import pynvml
 from config import ExperimentConfig
 from environment import collect_metadata
 from runtime import load_model, generate
-from quality import score_niah
+from quality import score_niah_positions
 
 def get_gpu_name():
     if torch.cuda.is_available():
@@ -157,10 +157,22 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
     dec_mean, dec_std = _stats(decode_lat)
     tps_mean, tps_std = _stats(tok_per_s)
 
+    # Quality is scored with the needle early, in the middle and late. The
+    # quantized cache keeps the newest tokens (residual_length, 128 by default)
+    # unquantized, so a late needle alone never reads quantized entries.
     quality = None
+    q_pos = {}
     if cfg.measure_quality and fitted:
-        quality = score_niah(model, tokenizer, dtype, context_len=context_len,
-                             cache_backend=cfg.cache_backend, batch_size=batch_size)
+        try:
+            q_pos = score_niah_positions(model, tokenizer, dtype, context_len=context_len,
+                                         cache_backend=cfg.cache_backend,
+                                         needles=cfg.needles, batch_size=batch_size)
+            quality = q_pos["mean"]
+        except RuntimeError as e:
+            if "out of memory" not in str(e).lower():
+                raise
+            torch.cuda.empty_cache()
+            print("  OOM during quality scoring — quality left empty for this cell")
 
     return {
         "model": cfg.model_id,
@@ -186,7 +198,10 @@ def measure_trials(cfg, model, tokenizer, context_len, dtype, batch_size):
         "decode_std_s": dec_std,
         "decode_tok_per_s_std": tps_std,
         "fitted": fitted,
-        "quality_score": quality,
+        "quality_score": quality,          # mean over the three needle positions
+        "quality_early": q_pos.get("early"),
+        "quality_middle": q_pos.get("middle"),
+        "quality_late": q_pos.get("late"),
     }
 
 
@@ -214,9 +229,14 @@ def _oom_result(cfg, dtype, context_len, batch_size):
         "decode_tok_per_s_std": None,
         "fitted": False,
         "quality_score": None,
+        "quality_early": None,
+        "quality_middle": None,
+        "quality_late": None,
     }
 
-def run_sweep(cfg: ExperimentConfig):
+def run_sweep(cfg: ExperimentConfig, checkpoint_path=None):
+    """checkpoint_path: if given, the CSV is rewritten there after every cell,
+    so a run that is cut off (session timeout, crash) keeps what it measured."""
     results = []
     model = tokenizer = None
 
@@ -263,6 +283,9 @@ def run_sweep(cfg: ExperimentConfig):
                         "decode_tok_per_s_std": 0.0,
                         "fitted": True,
                         "quality_score": 1.0,
+                        "quality_early": 1.0,
+                        "quality_middle": 1.0,
+                        "quality_late": 1.0,
                     })
                 else:
                     print(
@@ -279,9 +302,11 @@ def run_sweep(cfg: ExperimentConfig):
                         f"energy={r['energy_j']}±{r['energy_std_j']} J  "
                         f"fitted={r['fitted']}"
                     )
+                    if checkpoint_path:
+                        save_csv(results, checkpoint_path, quiet=True)
     return results
 
-def save_csv(results, path="results/sweep.csv"):
+def save_csv(results, path="results/sweep.csv", quiet=False):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     if not results:
         return
@@ -289,7 +314,8 @@ def save_csv(results, path="results/sweep.csv"):
         writer = csv.DictWriter(f, fieldnames=results[0].keys())
         writer.writeheader()
         writer.writerows(results)
-    print(f"Saved {path}")
+    if not quiet:
+        print(f"Saved {path}")
 
 
 def save_metadata(meta, path="results/metadata.json"):

@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 import pandas as pd
 
+from system_monitor import is_throttled
+
 
 def load_csvs(folder: str) -> dict:
     folder = Path(folder)
@@ -41,8 +43,12 @@ def summarize_monitor(df: pd.DataFrame) -> dict:
         "mem_util_mean": round(real["mem_util"].mean(), 1),
     }
     if "throttle" in real.columns:
-        throttled = real[real["throttle"].astype(str).str.contains("Active|0x", na=False)]
-        out["throttle_samples"] = len(throttled)
+        # The old test matched "Not Active" and "0x0000000000000000" too, so
+        # it counted every sample as throttled.
+        out["throttle_samples"] = int(real["throttle"].map(is_throttled).sum())
+    if "phase" in real.columns and real["phase"].notna().any():
+        by_phase = real.groupby("phase")[["power_w", "gpu_util"]].mean().round(1)
+        out["by_phase"] = by_phase.to_dict("index")
     return out
 
 

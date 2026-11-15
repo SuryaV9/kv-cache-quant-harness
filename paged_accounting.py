@@ -51,16 +51,34 @@ class BlockAllocator:
         return (paged - continuous) / continuous
 
 
-def compare_continuous_vs_paged(seq_lengths: List[int], block_size: int = 16) -> dict:
-    """Return a small report comparing continuous vs block allocation."""
-    continuous_tokens = sum(seq_lengths)
-    paged_tokens = sum(math.ceil(s / block_size) * block_size for s in seq_lengths)
-    waste = (paged_tokens - continuous_tokens) / continuous_tokens if continuous_tokens else 0
+def compare_continuous_vs_paged(seq_lengths: List[int], block_size: int = 16,
+                                reserve_len: Optional[int] = None) -> dict:
+    """Memory accounting for a batch of concurrent sequences, in tokens.
+
+    Two ways of giving each sequence its KV-cache memory are compared with
+    what the sequences actually use:
+
+    contiguous  every sequence gets one contiguous slot of reserve_len tokens
+                up front, because its final length is not known in advance.
+                This is the baseline PagedAttention argues against. The unused
+                part of each slot is wasted. reserve_len defaults to the
+                longest sequence in the batch, which is the smallest slot that
+                works; a real server reserves the model's context limit, so
+                real waste is higher.
+    paged       fixed-size blocks handed out on demand. Only the unfilled part
+                of each sequence's last block is wasted.
+    """
+    used = sum(seq_lengths)
+    reserve_len = reserve_len or (max(seq_lengths) if seq_lengths else 0)
+    reserved = reserve_len * len(seq_lengths)
+    paged = sum(math.ceil(s / block_size) * block_size for s in seq_lengths)
     return {
         "num_sequences": len(seq_lengths),
-        "continuous_tokens": continuous_tokens,
-        "paged_tokens": paged_tokens,
+        "used_tokens": used,
         "block_size": block_size,
-        "internal_fragmentation": round(waste, 4),
-        "utilization": round(continuous_tokens / paged_tokens, 4) if paged_tokens else 1.0,
+        "reserve_len": reserve_len,
+        "contiguous_tokens": reserved,
+        "contiguous_waste": round((reserved - used) / reserved, 4) if reserved else 0.0,
+        "paged_tokens": paged,
+        "paged_waste": round((paged - used) / paged, 4) if paged else 0.0,
     }

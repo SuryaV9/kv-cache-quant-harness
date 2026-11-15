@@ -1,7 +1,11 @@
-"""Visualize favorable vs stressed performance deltas.
+"""Visualize how a quantized cache compares with BF16, favorable vs stressed.
+
+Each bar is a quantized dtype measured against BF16 at the same context and
+batch size (see claim_compare.py). One panel per metric, with the favorable
+and stressed values side by side.
 
 Usage:
-    python visualize_deltas.py results/kvstress_.../baseline
+    python visualize_deltas.py results/kv-cache-quant-harness_.../baseline
 """
 
 import sys
@@ -9,8 +13,7 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
-METRICS = ["peak_vram_gb", "latency_s", "energy_j", "quality_score"]
+from claim_compare import RELATIVE_METRICS, compare_conditions, is_dry_run
 
 
 def load_pair(folder: Path, claim: str):
@@ -28,24 +31,33 @@ def plot_deltas(folder: str, claim: str = "quant_quality_claim"):
         print(f"missing pair for {claim}")
         return
 
-    # Mean by dtype
-    fav_m = fav.groupby("dtype")[METRICS].mean()
-    st_m = st.groupby("dtype")[METRICS].mean()
-    delta = (st_m - fav_m).round(2)
+    cmp = compare_conditions(fav, st)
+    metrics = [m for m in RELATIVE_METRICS if m in cmp.columns.get_level_values(0)
+               and cmp[m].notna().any().any()] if not cmp.empty else []
+    if not metrics:
+        print(f"{claim}: nothing to compare with BF16 (no quantized dtype, or nothing fitted)")
+        return
 
-    fig, axes = plt.subplots(1, len(METRICS), figsize=(12, 3.2))
-    for ax, col in zip(axes, METRICS):
-        delta[col].plot.bar(ax=ax, color=["#4c78a8" if v >= 0 else "#e45756" for v in delta[col]])
-        ax.set_title(col)
+    fig, axes = plt.subplots(1, len(metrics), figsize=(3.6 * len(metrics), 3.4), squeeze=False)
+    colors = {"favorable": "#2c5282", "stressed": "#dd6b20"}
+    for ax, metric in zip(axes[0], metrics):
+        data = cmp[metric].reindex(columns=["favorable", "stressed"])
+        data.plot.bar(ax=ax, color=[colors[c] for c in data.columns], rot=0, legend=False)
+        ax.set_title(RELATIVE_METRICS[metric], fontsize=8)
         ax.set_xlabel("")
         ax.axhline(0, color="gray", lw=0.6)
-    fig.suptitle(f"{claim}: stressed − favorable")
-    fig.tight_layout()
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=2, fontsize=8, frameon=False)
+    title = f"{claim}: quantized vs BF16 at the same context"
+    if is_dry_run(fav) or is_dry_run(st):
+        title += "  (SYNTHETIC DRY-RUN DATA)"
+    fig.suptitle(title, fontsize=10)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     out = folder / f"{claim}_deltas.png"
     fig.savefig(out, dpi=130)
     plt.close()
     print(f"wrote {out}")
-    print(delta)
+    print(cmp[metrics].round(2))
 
 
 if __name__ == "__main__":

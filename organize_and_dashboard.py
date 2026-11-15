@@ -17,6 +17,8 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from claim_compare import RELATIVE_METRICS, compare_conditions
+
 
 def organize(src: Path, dst: Path):
     raw = dst / "raw"
@@ -47,13 +49,21 @@ def organize(src: Path, dst: Path):
         both = pd.concat([fav, st], ignore_index=True)
         both.to_csv(metrics / f"{claim}.csv", index=False)
 
-        # Delta plot
-        cols = [c for c in ["peak_vram_gb", "latency_s", "energy_j"] if c in both.columns]
-        if cols:
-            delta = (st.groupby("dtype")[cols].mean() - fav.groupby("dtype")[cols].mean())
-            ax = delta.plot.bar(figsize=(6, 3))
-            ax.set_title(f"{claim} Δ (stressed−favorable)")
-            ax.set_ylabel("delta")
+        # Quantized vs BF16 at the same context and batch, favorable vs stressed.
+        # (Not stressed-minus-favorable means: the two conditions use different
+        # context lengths, so that difference mostly shows the longer context.)
+        cmp = compare_conditions(fav, st)
+        pct = [m for m in ("vram_saving_pct", "latency_overhead_pct", "energy_overhead_pct")
+               if not cmp.empty and m in cmp.columns.get_level_values(0) and cmp[m].notna().any().any()]
+        if pct:
+            fig, axes = plt.subplots(1, len(pct), figsize=(3.4 * len(pct), 3), squeeze=False)
+            for ax, m in zip(axes[0], pct):
+                cmp[m].reindex(columns=["favorable", "stressed"]).plot.bar(
+                    ax=ax, rot=0, color=["#2c5282", "#dd6b20"], legend=(m == pct[0]))
+                ax.set_title(RELATIVE_METRICS[m], fontsize=8)
+                ax.set_xlabel("")
+                ax.axhline(0, color="gray", lw=0.6)
+            fig.suptitle(f"{claim}: quantized vs BF16", fontsize=10)
             plt.tight_layout()
             plt.savefig(plots / f"{claim}_delta.png", dpi=120)
             plt.close()

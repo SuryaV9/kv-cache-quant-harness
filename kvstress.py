@@ -2,21 +2,14 @@
 
 Examples
 --------
-python kvstress.py --all --dry-run
-python kvstress.py --vector quant_quality_claim --real --dashboard
-"""
-import argparse
-import subprocess
-import sys
-from pathlib import Path
     # Run everything in dry-run mode and build the dashboard
-    python harness.py --all --dry-run --dashboard
+    python kvstress.py --all --dry-run --dashboard
 
     # Run one vector for real and refresh the dashboard
-    python harness.py --vector quant_quality_claim --real --dashboard
+    python kvstress.py --vector quant_quality_claim --real --dashboard
 
     # Just regenerate the dashboard from existing results
-    python harness.py --dashboard-only
+    python kvstress.py --dashboard-only
 """
 
 import argparse
@@ -41,6 +34,8 @@ def main():
     parser.add_argument("--real", action="store_true", help="Disable dry-run (needs GPU)")
     parser.add_argument("--dashboard", action="store_true", help="Generate HTML dashboard after runs")
     parser.add_argument("--dashboard-only", action="store_true", help="Only rebuild the dashboard")
+    parser.add_argument("--model", type=str, default=None,
+                        help="HF id or local path; overrides the model named in each vector")
     args = parser.parse_args()
 
     dry = not args.real
@@ -66,6 +61,8 @@ def main():
             cmd.append("--dry-run")
         else:
             cmd.append("--real")
+        if args.model:
+            cmd.extend(["--model", args.model])
         run(cmd)
 
     if args.dashboard or args.all:

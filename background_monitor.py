@@ -3,11 +3,17 @@
 Runs entirely on the host CPU (nvidia-smi / NVML reads).
 Uses a dedicated thread so it does not block the main measurement.
 
+Every sample row carries the phase that was current when it was taken
+("prefill", "decode" or "idle"), so power and utilization can be grouped by
+phase afterwards. The phase is set through mark_phase(), which
+stress_runner.py connects to runtime.generate().
+
 Usage:
     from background_monitor import BackgroundMonitor
     with BackgroundMonitor(tag="quant_int8") as mon:
         # ... run generate or stress vector ...
     print(mon.csv_path, mon.log_path)
+    print(mon.phase_summary())
 """
 
 import csv
@@ -15,7 +21,7 @@ import threading
 import time
 from pathlib import Path
 from typing import Optional
-from system_monitor import SystemMonitor
+from system_monitor import SystemMonitor, is_throttled, throttle_reasons
 
 
 class BackgroundMonitor:
@@ -34,9 +40,11 @@ class BackgroundMonitor:
         self._monitor = SystemMonitor(interval=interval)
         self._thread: Optional[threading.Thread] = None
         self._stop = threading.Event()
-        self._lock = threading.Lock()
-        self._writer = None
-        self._csv_file = None
+        # Re-entrant: _sample_loop holds this lock when it calls _log(), which
+        # takes it again. With a plain Lock the first throttle change hung the
+        # sampler thread, and then __exit__ hung the main thread on the same lock.
+        self._lock = threading.RLock()
+        self._phase = "idle"
 
     def _log(self, msg: str):
         ts = time.strftime("%H:%M:%S")
@@ -47,7 +55,7 @@ class BackgroundMonitor:
         print(line, end="")
 
     def _sample_loop(self):
-        # Quiet by default: only log start, stop, phase, and throttle
+        # Quiet by default: only log start, stop and throttle changes
         fieldnames = [
             "timestamp", "gpu_util", "mem_util", "power_w",
             "temp_c", "sm_clock", "mem_clock", "throttle", "phase"
@@ -55,24 +63,27 @@ class BackgroundMonitor:
         with open(self.csv_path, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()
-            while not self._stop.is_set() or len(self._monitor.samples) == 0:
+            written = 0
+            while True:
                 sample = self._monitor._sample_once()
-                row = {"timestamp": round(time.time(), 3), **sample, "phase": ""}
-                writer.writerow(row)
-                # Flush every ~10 samples to reduce IO
-                if len(self._monitor.samples) % 10 == 0:
+                sample["phase"] = self._phase
+                writer.writerow({"timestamp": round(time.time(), 3), **sample})
+                written += 1
+                # Flush every 10 samples to reduce IO
+                if written % 10 == 0:
                     f.flush()
                 with self._lock:
-                    if self._monitor.samples:
-                        prev = self._monitor.samples[-1]
-                        # Only log meaningful changes
-                        if sample.get("throttle") and "Not Active" not in str(sample.get("throttle")) and sample.get("throttle") != "0x0000000000000000":
-                            if prev.get("throttle") != sample.get("throttle"):
-                                self._log(f"THROTTLE: {sample['throttle']}")
+                    prev = self._monitor.samples[-1] if self._monitor.samples else None
+                    # Log only when real throttling starts or its reason changes
+                    if is_throttled(sample.get("throttle")) and (
+                        prev is None or prev.get("throttle") != sample.get("throttle")
+                    ):
+                        reasons = ", ".join(throttle_reasons(sample["throttle"]))
+                        self._log(f"THROTTLE: {sample['throttle']} ({reasons})")
                     self._monitor.samples.append(sample)
-                if self._stop.is_set():
+                # Sleeps for one interval, but returns at once when stopped
+                if self._stop.wait(self.interval):
                     break
-                time.sleep(self.interval)
         self._log(f"Monitor stopped ({len(self._monitor.samples)} samples)")
 
     def __enter__(self):
@@ -87,31 +98,34 @@ class BackgroundMonitor:
             self._thread.join(timeout=3)
         # Single summary line instead of multiple path prints
         self._log(f"Done: {self.csv_path.name} ({len(self._monitor.samples)} samples)")
+        phases = self.phase_summary()
+        if set(phases) - {"idle"}:
+            parts = [f"{name} {p['power_w_mean']} W / {p['gpu_util_mean']}% util (n={p['samples']})"
+                     for name, p in phases.items()]
+            self._log("By phase: " + "; ".join(parts))
 
     def summary(self):
         return self._monitor.summary()
 
+    def phase_summary(self) -> dict:
+        """Mean power and GPU utilization per phase, e.g.
+        {"prefill": {"samples": 12, "power_w_mean": 68.1, "gpu_util_mean": 97.0}, ...}"""
+        with self._lock:
+            samples = list(self._monitor.samples)
+        out = {}
+        for name in ("prefill", "decode", "idle"):
+            rows = [s for s in samples if s.get("phase") == name]
+            if not rows:
+                continue
+            out[name] = {
+                "samples": len(rows),
+                "power_w_mean": round(sum(r["power_w"] for r in rows) / len(rows), 1),
+                "gpu_util_mean": round(sum(r["gpu_util"] for r in rows) / len(rows), 1),
+            }
+        return out
+
     def mark_phase(self, phase: str):
-        """Call from the main thread to mark prefill / decode boundaries."""
-        self._log(f"PHASE → {phase}")
-        # Also write a marker row into the CSV for easy alignment
-        marker = {
-            "timestamp": round(time.time(), 3),
-            "gpu_util": -1,
-            "mem_util": -1,
-            "power_w": -1,
-            "temp_c": -1,
-            "sm_clock": -1,
-            "mem_clock": -1,
-            "phase": phase,
-        }
-        # Append marker if file is open; otherwise just log
-        try:
-            with open(self.csv_path, "a", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=[
-                    "timestamp", "gpu_util", "mem_util", "power_w",
-                    "temp_c", "sm_clock", "mem_clock", "phase"
-                ])
-                writer.writerow(marker)
-        except Exception:
-            pass
+        """Set the current phase. Every sample taken from now on is tagged
+        with it. Called from the main thread at each prefill / decode / idle
+        change (many times per run, so it does not write to the log)."""
+        self._phase = phase
