@@ -1,0 +1,77 @@
+{
+  "gpu": "Tesla T4",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "table": [
+    {
+      "context": 1024,
+      "dtype": "bf16",
+      "fitted": true,
+      "peak_vram_gb": 5.985,
+      "latency_s": 2.98,
+      "decode_tok_per_s": 18.459,
+      "quality": 0.963,
+      "perplexity": 11.7684,
+      "vram_savings_gb": null,
+      "vram_savings_pct": null,
+      "latency_delta_pct": null,
+      "perplexity_ratio": null
+    },
+    {
+      "context": 1024,
+      "dtype": "int8",
+      "fitted": true,
+      "peak_vram_gb": 5.969,
+      "latency_s": 3.553,
+      "decode_tok_per_s": 13.567,
+      "quality": 0.963,
+      "perplexity": 11.7894,
+      "vram_savings_gb": 0.016,
+      "vram_savings_pct": 0.3,
+      "latency_delta_pct": 19.2,
+      "perplexity_ratio": 1.002
+    }
+  ],
+  "memory_crossover": {
+    "int8": null
+  },
+  "latency_crossover": {
+    "int8": null
+  },
+  "example_recommendation": {
+    "target_context": 1024,
+    "context_used": 1024,
+    "exact_context_match": true,
+    "quality_threshold": 0.8,
+    "max_perplexity_ratio": null,
+    "metric": "vram",
+    "candidates_considered": [
+      {
+        "dtype": "bf16",
+        "fitted": true,
+        "peak_vram_gb": 5.985,
+        "quality": 0.963,
+        "perplexity": 11.7684
+      },
+      {
+        "dtype": "int8",
+        "fitted": true,
+        "peak_vram_gb": 5.969,
+        "quality": 0.963,
+        "perplexity": 11.7894
+      }
+    ],
+    "excluded_for_quality": [],
+    "excluded_for_perplexity": [],
+    "recommended_dtype": "int8",
+    "recommended_row": {
+      "dtype": "int8",
+      "fitted": true,
+      "peak_vram_gb": 5.969,
+      "latency_s": 3.553,
+      "decode_tok_per_s": 13.567,
+      "quality": 0.963,
+      "perplexity": 11.7894
+    },
+    "reasoning": "At context 1024, INT8 has the lowest vram (5.969) and meets the quality threshold (0.963 >= 0.8). Saves 0.02 GB vs BF16 (0%)."
+  }
+}

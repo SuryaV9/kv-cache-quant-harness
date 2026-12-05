@@ -1,0 +1,25 @@
+source,model,gpu,dtype,context,batch,new_tokens,fitted,peak_vram_gb,eval1_formula_total_gb,note
+eval1_l4_mistral7b,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,bf16,4096,4,32,True,17.3,15.50,Eval 1 slide 31
+eval1_l4_mistral7b,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int8,4096,4,32,True,16.4,14.50,Eval 1 slide 31
+eval1_l4_mistral7b,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int4,4096,4,32,True,15.9,14.00,Eval 1 slide 31
+eval1_l4_mistral7b,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,bf16,8192,4,32,False,,17.50,Eval 1 slide 31
+eval1_l4_mistral7b,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int8,8192,4,32,True,19.3,15.50,Eval 1 slide 31
+eval1_l4_mistral7b,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int4,8192,4,32,True,18.3,14.50,Eval 1 slide 31
+eval1_t4_phi3,microsoft/Phi-3-mini-128k-instruct,Tesla T4,bf16,2048,4,32,False,,10.08,Eval 1 slide 33
+eval1_t4_phi3,microsoft/Phi-3-mini-128k-instruct,Tesla T4,int8,2048,4,32,True,14.0,8.58,Eval 1 slide 33
+eval1_t4_phi3,microsoft/Phi-3-mini-128k-instruct,Tesla T4,int4,2048,4,32,True,13.2,7.83,Eval 1 slide 33
+eval1_t4_phi3,microsoft/Phi-3-mini-128k-instruct,Tesla T4,bf16,3072,2,32,False,,9.33,Eval 1 slide 33
+eval1_t4_phi3,microsoft/Phi-3-mini-128k-instruct,Tesla T4,int8,3072,2,32,True,14.0,8.20,Eval 1 slide 33
+eval1_t4_phi3,microsoft/Phi-3-mini-128k-instruct,Tesla T4,int4,3072,2,32,True,13.4,7.64,Eval 1 slide 33
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,2048,2,32,True,1.107,0.96,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,2048,2,32,True,1.085,0.93,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,2048,2,32,True,1.073,0.92,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,2048,4,32,True,1.294,1.00,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,2048,4,32,True,1.250,0.96,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,2048,4,32,True,1.226,0.93,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,4096,2,32,True,1.294,1.00,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,4096,2,32,True,1.250,0.96,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,4096,2,32,True,1.226,0.93,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,4096,4,32,True,1.667,1.10,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,4096,4,32,True,1.579,1.00,Eval 1 slide 35
+eval1_laptop_qwen05b,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,4096,4,32,True,1.532,0.96,Eval 1 slide 35

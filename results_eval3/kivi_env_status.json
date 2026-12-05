@@ -1,0 +1,14 @@
+{
+  "env": "/content/kivi_env",
+  "src": "/content/KIVI",
+  "commit": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+  "kernel": "cuda",
+  "attempts": [
+    "kernel already built"
+  ],
+  "python": "/content/kivi_env/bin/python",
+  "versions": "2.1.2+cu121 4.36.2 2.1.0",
+  "flash_attn": true,
+  "arch": "8.9",
+  "seconds": 7
+}

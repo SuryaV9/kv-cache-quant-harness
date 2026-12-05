@@ -1,0 +1,3 @@
+model,dtype,context,batch,gpu,n_warmup,n_trials,peak_vram_gb,latency_s,energy_j,prefill_s,decode_s,decode_tok_per_s,peak_vram_std_gb,latency_std_s,energy_std_j,prefill_std_s,decode_std_s,decode_tok_per_s_std,fitted,quality_score
+Qwen/Qwen2.5-3B-Instruct,bf16,1024,1,Tesla T4,1,1,5.985,2.98,199.33,2.168,0.813,18.459,0.0,0.0,0.0,0.0,0.0,0.0,True,
+Qwen/Qwen2.5-3B-Instruct,int8,1024,1,Tesla T4,1,1,5.969,3.553,230.397,2.448,1.106,13.567,0.0,0.0,0.0,0.0,0.0,0.0,True,

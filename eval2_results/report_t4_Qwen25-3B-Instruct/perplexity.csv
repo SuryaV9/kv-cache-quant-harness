@@ -1,0 +1,3 @@
+dtype,context,perplexity,n_tokens,tiled
+bf16,1024,11.7684,1022,False
+int8,1024,11.7894,1022,False

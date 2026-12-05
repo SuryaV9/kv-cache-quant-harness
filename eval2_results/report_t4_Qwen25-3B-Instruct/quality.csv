@@ -1,0 +1,3 @@
+dtype,context,batch,quality
+bf16,1024,1,0.963
+int8,1024,1,0.963

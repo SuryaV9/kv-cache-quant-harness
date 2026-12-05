@@ -1,0 +1,83 @@
+{
+  "_preflight_passed": [
+    "ruler_data",
+    "e2_ours_limit",
+    "e2_ours_equal",
+    "e3_gsm8k",
+    "e3_kivi_r32",
+    "e3_kivi_r128",
+    "e3_kivi_r512",
+    "novelty_report",
+    "e2_official"
+  ],
+  "ruler_data": {
+    "status": "done",
+    "started": "2026-12-04 11:05:02",
+    "hours": 0.01,
+    "finished": "2026-12-04 11:05:56",
+    "error": null
+  },
+  "e2_ours_limit": {
+    "status": "done",
+    "started": "2026-12-04 11:12:19",
+    "hours": 0.31,
+    "finished": "2026-12-04 11:31:05",
+    "error": null
+  },
+  "e2_ours_equal": {
+    "status": "done",
+    "started": "2026-12-04 11:31:05",
+    "hours": 0.3,
+    "finished": "2026-12-04 11:48:49",
+    "error": null
+  },
+  "kivi_setup": {
+    "status": "done",
+    "started": "2026-12-04 11:48:49",
+    "hours": 0.0,
+    "finished": "2026-12-04 11:48:56",
+    "error": null
+  },
+  "e2_official": {
+    "status": "done",
+    "started": "2026-12-04 11:48:56",
+    "hours": 0.23,
+    "finished": "2026-12-04 12:02:44",
+    "error": null
+  },
+  "e3_gsm8k": {
+    "status": "done",
+    "started": "2026-12-04 12:02:44",
+    "hours": 0.11,
+    "finished": "2026-12-04 12:09:28",
+    "error": null
+  },
+  "e3_kivi_r32": {
+    "status": "done",
+    "started": "2026-12-04 12:09:28",
+    "hours": 0.05,
+    "finished": "2026-12-04 12:12:43",
+    "error": null
+  },
+  "e3_kivi_r128": {
+    "status": "done",
+    "started": "2026-12-04 12:12:43",
+    "hours": 0.06,
+    "finished": "2026-12-04 12:16:04",
+    "error": null
+  },
+  "e3_kivi_r512": {
+    "status": "done",
+    "started": "2026-12-04 12:16:04",
+    "hours": 0.04,
+    "finished": "2026-12-04 12:18:20",
+    "error": null
+  },
+  "novelty_report": {
+    "status": "done",
+    "started": "2026-12-04 12:18:20",
+    "hours": 0.0,
+    "finished": "2026-12-04 12:18:20",
+    "error": null
+  }
+}

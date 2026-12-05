@@ -1,0 +1,563 @@
+task,index,label,users,batch_no,score,answer_tokens,expected,output
+niah_multikey_2,2,bf16,7,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,bf16,7,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,bf16,7,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,bf16,7,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,bf16,7,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,bf16,7,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,bf16,7,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,bf16,7,1,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,bf16,7,1,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,bf16,7,1,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,bf16,7,1,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,bf16,7,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,bf16,7,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,bf16,7,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,bf16,7,2,1.0,9,"[""8696054""]",8696054.
+niah_multikey_2,13,bf16,7,2,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,bf16,7,2,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,bf16,7,2,1.0,9,"[""6008781""]",6008781.
+niah_multikey_2,19,bf16,7,2,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,bf16,7,2,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,bf16,7,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,bf16,7,0,1.0,36,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f33242d-49ac-4087-8601-5028b8beff3d.
+niah_multikey_3,2,bf16,7,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,bf16,7,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,bf16,7,0,1.0,34,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc2d-eba9-40e1-aa7d-5d964ba17233.
+niah_multikey_3,5,bf16,7,0,1.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ff51d9-c9ce-44bd-bc3f-1addda385db5.
+niah_multikey_3,6,bf16,7,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,bf16,7,1,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,bf16,7,1,1.0,34,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-4d80-ba23-6c22e92a7b97.
+niah_multikey_3,9,bf16,7,1,1.0,34,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598948f664a.
+niah_multikey_3,10,bf16,7,1,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,bf16,7,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,bf16,7,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c5352649a478.
+niah_multikey_3,13,bf16,7,1,1.0,53,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids associated with this id is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf."
+niah_multikey_3,14,bf16,7,2,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,bf16,7,2,1.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-52b4-44e8-afab-cd734fe66636.
+niah_multikey_3,16,bf16,7,2,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,bf16,7,2,1.0,35,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee9795e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,bf16,7,2,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,bf16,7,2,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,bf16,7,0,1.0,20,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]",DRXWX UFUSM OXDDM NOITL VXLXL
+vt,1,bf16,7,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,bf16,7,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,bf16,7,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,bf16,7,0,1.0,17,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL TISHG DFDNT EFMSZ
+vt,5,bf16,7,0,0.8,17,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV OHZDT PUFNL LWZHQ
+vt,6,bf16,7,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,bf16,7,1,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,bf16,7,1,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,bf16,7,1,1.0,19,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ XZTLC
+vt,10,bf16,7,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,bf16,7,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,bf16,7,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,bf16,7,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,bf16,7,2,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,bf16,7,2,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,bf16,7,2,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP NIFZB FYTTH
+vt,17,bf16,7,2,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,bf16,7,2,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,bf16,7,2,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,bf16,7,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. skirt 3. watch 4. diamond 5. pricing 6. preach 7. bumpy 8. riddle 9. overflight 10. squeal
+cwe,9,bf16,7,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. burro 3. torso 4. privilege 5. stole 6. war 7. proctor 8. lift 9. downfall 10. bat
+cwe,11,bf16,7,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. skull 2. deployment 3. hill 4. septicaemia 5. handball 6. nectar 7. tonality 8. mariachi 9. beam 10. soprano
+cwe,13,bf16,7,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. death 6. snob 7. stack 8. psychiatrist 9. dissect 10. analog
+cwe,19,bf16,7,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. publicize 4. laryngitis 5. hear 6. programming 7. kindness 8. inspect 9. oxygen 10. fluffy
+cwe,2,bf16,7,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. onset 2. bowl 3. composer 4. drop 5. belligerency 6. cranky 7. marathon 8. imitation 9. misspell 10. beheading
+cwe,3,bf16,7,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. rod 3. allow 4. wilderness 5. snap 6. void 7. shrill 8. kaput 9. disprove 10. denominator
+cwe,8,bf16,7,1,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. closure 3. fax 4. bull 5. capacity 6. imported 7. jumpsuit 8. abundance 9. tank 10. barbarous
+cwe,10,bf16,7,1,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. revascularisation 4. economy 5. throne 6. horde 7. method 8. agreement 9. closing 10. clue
+cwe,6,bf16,7,1,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. zombie 3. e-book 4. photograph 5. plagiarism 6. snug 7. mix 8. anywhere 9. aboriginal 10. raspy
+cwe,18,bf16,7,1,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. complicity 7. trash 8. broiler 9. idiom 10. know-how
+cwe,0,bf16,7,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. saddle 5. bandanna 6. authenticity 7. comptroller 8. sulky 9. parser 10. adobe
+cwe,14,bf16,7,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. unify 8. osmosis 9. promote 10. whimsical
+cwe,5,bf16,7,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. theme 6. lounge 7. leprosy 8. fertilizer 9. amazement 10. loud
+cwe,4,bf16,7,2,1.0,47,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. algebra 4. hemp 5. sniffle 6. refuse 7. skullcap 8. capable 9. behold 10. fiddle
+cwe,12,bf16,7,2,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. pigeon 2. fiesta 3. employer 4. ziggurat 5. education 6. assure 7. knot 8. enhance 9. yak 10. profession
+cwe,1,bf16,7,2,1.0,45,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]",1. consignment 2. shirt 3. imbalance 4. pressure 5. curtain 6. spring 7. song 8. lifted 9. attic 10. compliment
+cwe,7,bf16,7,2,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. evening-wear 2. slaw 3. pop 4. spike 5. violin 6. oxygen 7. guess 8. suspension 9. century 10. randomisation
+cwe,16,bf16,7,2,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. waterbed 3. police 4. disruption 5. soccer 6. gripper 7. pike 8. step-grandfather 9. painstaking 10. waterskiing
+cwe,15,bf16,7,2,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. pat 2. waistband 3. beverage 4. catamaran 5. perspective 6. polenta 7. force 8. immigration 9. destiny 10. percentage
+niah_multikey_2,2,int8,9,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,int8,9,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,int8,9,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,int8,9,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,int8,9,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,int8,9,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,int8,9,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,int8,9,0,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,int8,9,0,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,int8,9,1,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,int8,9,1,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,int8,9,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,int8,9,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,int8,9,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,int8,9,1,1.0,9,"[""8696054""]",8696054.
+niah_multikey_2,13,int8,9,1,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,int8,9,1,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,int8,9,1,1.0,9,"[""6008781""]",6008781.
+niah_multikey_2,19,int8,9,2,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,int8,9,2,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,int8,9,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,int8,9,0,1.0,36,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f33242d-49ac-4087-8601-5028b8beff3d.
+niah_multikey_3,2,int8,9,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,int8,9,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,int8,9,0,1.0,34,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc2d-eba9-40e1-aa7d-5d964ba17233.
+niah_multikey_3,5,int8,9,0,1.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ff51d9-c9ce-44bd-bc3f-1addda385db5.
+niah_multikey_3,6,int8,9,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,int8,9,0,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,int8,9,0,1.0,34,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-4d80-ba23-6c22e92a7b97.
+niah_multikey_3,9,int8,9,1,1.0,34,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598948f664a.
+niah_multikey_3,10,int8,9,1,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,int8,9,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,int8,9,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c5352649a478.
+niah_multikey_3,13,int8,9,1,1.0,53,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids associated with this id is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf."
+niah_multikey_3,14,int8,9,1,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,int8,9,1,1.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-52b4-44e8-afab-cd734fe66636.
+niah_multikey_3,16,int8,9,1,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,int8,9,1,1.0,35,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee9795e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,int8,9,2,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,int8,9,2,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,int8,9,0,1.0,20,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]",DRXWX UFUSM OXDDM NOITL VXLXL
+vt,1,int8,9,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,int8,9,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,int8,9,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,int8,9,0,1.0,17,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL TISHG DFDNT EFMSZ
+vt,5,int8,9,0,1.0,21,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV KBQBD OHZDT PUFNL LWZHQ
+vt,6,int8,9,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,int8,9,0,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,int8,9,0,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,int8,9,1,1.0,19,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ XZTLC
+vt,10,int8,9,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,int8,9,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,int8,9,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,int8,9,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,int8,9,1,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,int8,9,1,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,int8,9,1,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP NIFZB FYTTH
+vt,17,int8,9,1,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,int8,9,2,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,int8,9,2,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,int8,9,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. skirt 3. watch 4. diamond 5. pricing 6. preach 7. bumpy 8. riddle 9. overflight 10. squeal
+cwe,9,int8,9,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. burro 3. torso 4. privilege 5. stole 6. war 7. proctor 8. lift 9. downfall 10. bat
+cwe,11,int8,9,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. skull 2. deployment 3. hill 4. septicaemia 5. handball 6. nectar 7. tonality 8. mariachi 9. beam 10. soprano
+cwe,13,int8,9,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. death 6. snob 7. stack 8. psychiatrist 9. dissect 10. analog
+cwe,19,int8,9,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. publicize 4. laryngitis 5. hear 6. programming 7. kindness 8. inspect 9. oxygen 10. fluffy
+cwe,2,int8,9,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. onset 2. bowl 3. composer 4. drop 5. belligerency 6. cranky 7. marathon 8. imitation 9. misspell 10. beheading
+cwe,3,int8,9,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. rod 3. allow 4. wilderness 5. snap 6. void 7. shrill 8. kaput 9. disprove 10. denominator
+cwe,8,int8,9,0,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. closure 3. fax 4. bull 5. capacity 6. imported 7. jumpsuit 8. abundance 9. tank 10. barbarous
+cwe,10,int8,9,0,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. revascularisation 4. economy 5. throne 6. horde 7. method 8. agreement 9. closing 10. clue
+cwe,6,int8,9,1,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. zombie 3. e-book 4. photograph 5. plagiarism 6. snug 7. mix 8. anywhere 9. aboriginal 10. raspy
+cwe,18,int8,9,1,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. complicity 7. trash 8. broiler 9. idiom 10. know-how
+cwe,0,int8,9,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. saddle 5. bandanna 6. authenticity 7. comptroller 8. sulky 9. parser 10. adobe
+cwe,14,int8,9,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. unify 8. osmosis 9. promote 10. whimsical
+cwe,5,int8,9,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. theme 6. lounge 7. leprosy 8. fertilizer 9. amazement 10. loud
+cwe,4,int8,9,1,1.0,47,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. algebra 4. hemp 5. sniffle 6. refuse 7. skullcap 8. capable 9. behold 10. fiddle
+cwe,12,int8,9,1,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. pigeon 2. fiesta 3. employer 4. ziggurat 5. education 6. assure 7. knot 8. enhance 9. yak 10. profession
+cwe,1,int8,9,1,1.0,45,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]",1. consignment 2. shirt 3. imbalance 4. pressure 5. curtain 6. spring 7. song 8. lifted 9. attic 10. compliment
+cwe,7,int8,9,1,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. evening-wear 2. pop 3. slaw 4. violin 5. oxygen 6. spike 7. guess 8. suspension 9. century 10. randomisation
+cwe,16,int8,9,2,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. waterbed 3. police 4. disruption 5. soccer 6. gripper 7. pike 8. step-grandfather 9. painstaking 10. waterskiing
+cwe,15,int8,9,2,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. pat 2. waistband 3. beverage 4. catamaran 5. perspective 6. polenta 7. force 8. immigration 9. destiny 10. percentage
+niah_multikey_2,2,int4,11,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,int4,11,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,int4,11,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,int4,11,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,int4,11,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,int4,11,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,int4,11,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,int4,11,0,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,int4,11,0,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,int4,11,0,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,int4,11,0,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,int4,11,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,int4,11,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,int4,11,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,int4,11,1,1.0,9,"[""8696054""]",8696054.
+niah_multikey_2,13,int4,11,1,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,int4,11,1,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,int4,11,1,1.0,9,"[""6008781""]",6008781.
+niah_multikey_2,19,int4,11,1,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,int4,11,1,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,int4,11,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,int4,11,0,1.0,36,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f33242d-49ac-4087-8601-5028b8beff3d.
+niah_multikey_3,2,int4,11,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,int4,11,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,int4,11,0,1.0,34,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc2d-eba9-40e1-aa7d-5d964ba17233.
+niah_multikey_3,5,int4,11,0,1.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ff51d9-c9ce-44bd-bc3f-1addda385db5.
+niah_multikey_3,6,int4,11,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,int4,11,0,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,int4,11,0,1.0,34,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-4d80-ba23-6c22e92a7b97.
+niah_multikey_3,9,int4,11,0,1.0,34,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598948f664a.
+niah_multikey_3,10,int4,11,0,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,int4,11,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,int4,11,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c5352649a478.
+niah_multikey_3,13,int4,11,1,1.0,82,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids for 8e0eabb7-8f20-45e7-9ec6-46eb2dc09158 is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf."
+niah_multikey_3,14,int4,11,1,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,int4,11,1,1.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-52b4-44e8-afab-cd734fe66636.
+niah_multikey_3,16,int4,11,1,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,int4,11,1,1.0,35,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee9795e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,int4,11,1,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,int4,11,1,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,int4,10,0,1.0,20,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]",DRXWX UFUSM OXDDM NOITL VXLXL
+vt,1,int4,10,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,int4,10,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,int4,10,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,int4,10,0,1.0,17,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL TISHG DFDNT EFMSZ
+vt,5,int4,10,0,1.0,21,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV KBQBD OHZDT PUFNL LWZHQ
+vt,6,int4,10,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,int4,10,0,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,int4,10,0,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,int4,10,0,1.0,19,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ XZTLC
+vt,10,int4,10,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,int4,10,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,int4,10,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,int4,10,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,int4,10,1,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,int4,10,1,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,int4,10,1,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP FYTTH NIFZB
+vt,17,int4,10,1,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,int4,10,1,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,int4,10,1,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,int4,11,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. skirt 3. watch 4. diamond 5. preach 6. overflight 7. riddle 8. pricing 9. bumpy 10. squeal
+cwe,9,int4,11,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. torso 3. stole 4. proctor 5. war 6. bat 7. downfall 8. lift 9. burro 10. privilege
+cwe,11,int4,11,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. skull 2. deployment 3. hill 4. septicaemia 5. handball 6. nectar 7. tonality 8. mariachi 9. beam 10. soprano
+cwe,13,int4,11,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. stack 6. death 7. snob 8. psychiatrist 9. dissect 10. analog
+cwe,19,int4,11,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. publicize 4. laryngitis 5. hear 6. programming 7. kindness 8. oxygen 9. inspect 10. fluffy
+cwe,2,int4,11,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. bowl 2. composer 3. onset 4. drop 5. beheading 6. marathon 7. imitation 8. belligerency 9. cranky 10. misspell
+cwe,3,int4,11,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. rod 3. allow 4. wilderness 5. snap 6. void 7. shrill 8. disprove 9. kaput 10. denominator
+cwe,8,int4,11,0,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. closure 3. fax 4. bull 5. capacity 6. imported 7. jumpsuit 8. abundance 9. tank 10. barbarous
+cwe,10,int4,11,0,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. revascularisation 4. throne 5. economy 6. horde 7. method 8. agreement 9. closing 10. clue
+cwe,6,int4,11,0,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. zombie 3. e-book 4. mix 5. aboriginal 6. anywhere 7. photograph 8. plagiarism 9. snug 10. raspy
+cwe,18,int4,11,0,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. complicity 7. idiom 8. trash 9. know-how 10. broiler
+cwe,0,int4,11,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. saddle 5. bandanna 6. authenticity 7. comptroller 8. sulky 9. parser 10. adobe
+cwe,14,int4,11,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. unify 8. osmosis 9. promote 10. whimsical
+cwe,5,int4,11,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. theme 6. lounge 7. leprosy 8. fertilizer 9. loud 10. amazement
+cwe,4,int4,11,1,1.0,47,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. algebra 4. hemp 5. sniffle 6. capable 7. refuse 8. skullcap 9. behold 10. fiddle
+cwe,12,int4,11,1,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. education 2. pigeon 3. fiesta 4. employer 5. assure 6. ziggurat 7. knot 8. profession 9. enhance 10. yak
+cwe,1,int4,11,1,1.0,45,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]",1. consignment 2. shirt 3. imbalance 4. pressure 5. spring 6. curtain 7. song 8. lifted 9. attic 10. compliment
+cwe,7,int4,11,1,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. slaw 2. pop 3. violin 4. oxygen 5. century 6. suspension 7. guess 8. evening-wear 9. spike 10. randomisation
+cwe,16,int4,11,1,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. waterbed 3. soccer 4. disruption 5. gripper 6. police 7. pike 8. step-grandfather 9. painstaking 10. waterskiing
+cwe,15,int4,11,1,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. polenta 2. waistband 3. catamaran 4. beverage 5. percentage 6. destiny 7. force 8. perspective 9. immigration 10. pat
+niah_multikey_2,2,kivi2,10,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,kivi2,10,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,kivi2,10,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,kivi2,10,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,kivi2,10,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,kivi2,10,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,kivi2,10,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,kivi2,10,0,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,kivi2,10,0,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,kivi2,10,0,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,kivi2,10,1,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,kivi2,10,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,kivi2,10,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,kivi2,10,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,kivi2,10,1,1.0,45,"[""8696054""]","8696055. However, there seems to be a mistake in the text as the number provided is not among the listed numbers. The correct number should be 8696054."
+niah_multikey_2,13,kivi2,10,1,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,kivi2,10,1,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,kivi2,10,1,1.0,9,"[""6008781""]",6008781.
+niah_multikey_2,19,kivi2,10,1,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,kivi2,10,1,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,kivi2,10,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,kivi2,10,0,0.0,37,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f3324d2-4587-4087-8601-5028b8beff3d.
+niah_multikey_3,2,kivi2,10,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,kivi2,10,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,kivi2,10,0,0.0,31,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc23-eba9-40e1-aa7d-23237233.
+niah_multikey_3,5,kivi2,10,0,0.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ffff1d9-c9ce-44bd-3fcb-1addda385db5.
+niah_multikey_3,6,kivi2,10,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,kivi2,10,0,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,kivi2,10,0,1.0,34,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-4d80-ba23-6c22e92a7b97.
+niah_multikey_3,9,kivi2,10,0,1.0,34,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598948f664a.
+niah_multikey_3,10,kivi2,10,1,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,kivi2,10,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,kivi2,10,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c53526492478.
+niah_multikey_3,13,kivi2,10,1,1.0,53,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids associated with this id is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf."
+niah_multikey_3,14,kivi2,10,1,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,kivi2,10,1,0.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-5244-44e8-afab-cd734fe66636.
+niah_multikey_3,16,kivi2,10,1,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,kivi2,10,1,0.0,34,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee975e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,kivi2,10,1,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,kivi2,10,1,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,kivi2,10,0,1.0,30,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]","DRXWX UFUSM OXDDM VXLXL NOITL
+
+Here's the chain of assignment:"
+vt,1,kivi2,10,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,kivi2,10,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,kivi2,10,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,kivi2,10,0,1.0,17,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL TISHG DFDNT EFMSZ
+vt,5,kivi2,10,0,1.0,21,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV KBQBD OHZDT PUFNL LWZHQ
+vt,6,kivi2,10,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,kivi2,10,0,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,kivi2,10,0,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,kivi2,10,0,0.8,30,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ TWABQ (assigned twice due to VAR TWABQ
+vt,10,kivi2,10,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,kivi2,10,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,kivi2,10,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,kivi2,10,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,kivi2,10,1,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,kivi2,10,1,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,kivi2,10,1,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP NIFZB FYTTH
+vt,17,kivi2,10,1,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,kivi2,10,1,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,kivi2,10,1,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,kivi2,10,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. watch 3. skirt 4. overflight 5. preach 6. diamond 7. squeal 8. pricing 9. riddle 10. bumpy
+cwe,9,kivi2,10,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. burro 3. torso 4. lift 5. proctor 6. stole 7. war 8. bat 9. privilege 10. downfall
+cwe,11,kivi2,10,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. hill 2. deployment 3. skull 4. septicaemia 5. beam 6. handball 7. soprano 8. nectar 9. tonality 10. mariachi
+cwe,13,kivi2,10,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. death 6. psychiatrist 7. snob 8. stack 9. dissect 10. analog
+cwe,19,kivi2,10,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. publicize 4. laryngitis 5. hear 6. programming 7. kindness 8. inspect 9. oxygen 10. fluffy
+cwe,2,kivi2,10,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. bowl 2. imitation 3. marathon 4. composer 5. drop 6. onset 7. beheading 8. cranky 9. belligerency 10. misspell
+cwe,3,kivi2,10,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. rod 3. void 4. allow 5. wilderness 6. shrill 7. snap 8. kaput 9. disprove 10. denominator
+cwe,8,kivi2,10,0,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. closure 3. tank 4. fax 5. capacity 6. imported 7. abundance 8. bull 9. jumpsuit 10. barbarous
+cwe,10,kivi2,10,0,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. throne 4. economy 5. revascularisation 6. horde 7. agreement 8. closing 9. method 10. clue
+cwe,6,kivi2,10,0,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. zombie 3. e-book 4. aboriginal 5. mix 6. photograph 7. plagiarism 8. snug 9. anywhere 10. raspy
+cwe,18,kivi2,10,1,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. complicity 7. know-how 8. trash 9. broiler 10. idiom
+cwe,0,kivi2,10,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. bandanna 5. comptroller 6. adobe 7. parser 8. saddle 9. authenticity 10. sulky
+cwe,14,kivi2,10,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. unify 8. osmosis 9. promote 10. whimsical
+cwe,5,kivi2,10,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. lounge 6. amazement 7. fertilizer 8. leprosy 9. theme 10. loud
+cwe,4,kivi2,10,1,0.9,83,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. sniffle 4. refuse 5. algebra 6. hemp 7. skullcap 8. capable 9. behold 10. algebra (Note that the list is based on the frequency of each word's appearance and may not include some words that are less frequent but have a higher semantic importance in the context.)
+cwe,12,kivi2,10,1,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. education 2. fiesta 3. pigeon 4. employer 5. assure 6. ziggurat 7. knot 8. profession 9. enhance 10. yak
+cwe,1,kivi2,10,1,1.0,45,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]",1. consignment 2. shirt 3. imbalance 4. pressure 5. curtain 6. spring 7. song 8. lifted 9. attic 10. compliment
+cwe,7,kivi2,10,1,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. evening-wear 2. slaw 3. pop 4. suspension 5. oxygen 6. violin 7. guess 8. century 9. spike 10. randomisation
+cwe,16,kivi2,10,1,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. waterbed 3. soccer 4. disruption 5. gripper 6. police 7. pike 8. step-grandfather 9. painstaking 10. waterskiing
+cwe,15,kivi2,10,1,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. pat 2. beverage 3. waistband 4. catamaran 5. perspective 6. polenta 7. force 8. immigration 9. destiny 10. percentage
+niah_multikey_2,2,int8_u7,7,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,int8_u7,7,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,int8_u7,7,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,int8_u7,7,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,int8_u7,7,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,int8_u7,7,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,int8_u7,7,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,int8_u7,7,1,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,int8_u7,7,1,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,int8_u7,7,1,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,int8_u7,7,1,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,int8_u7,7,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,int8_u7,7,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,int8_u7,7,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,int8_u7,7,2,1.0,9,"[""8696054""]",8696054.
+niah_multikey_2,13,int8_u7,7,2,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,int8_u7,7,2,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,int8_u7,7,2,1.0,9,"[""6008781""]",6008781.
+niah_multikey_2,19,int8_u7,7,2,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,int8_u7,7,2,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,int8_u7,7,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,int8_u7,7,0,1.0,36,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f33242d-49ac-4087-8601-5028b8beff3d.
+niah_multikey_3,2,int8_u7,7,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,int8_u7,7,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,int8_u7,7,0,1.0,34,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc2d-eba9-40e1-aa7d-5d964ba17233.
+niah_multikey_3,5,int8_u7,7,0,1.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ff51d9-c9ce-44bd-bc3f-1addda385db5.
+niah_multikey_3,6,int8_u7,7,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,int8_u7,7,1,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,int8_u7,7,1,1.0,34,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-4d80-ba23-6c22e92a7b97.
+niah_multikey_3,9,int8_u7,7,1,1.0,34,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598948f664a.
+niah_multikey_3,10,int8_u7,7,1,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,int8_u7,7,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,int8_u7,7,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c5352649a478.
+niah_multikey_3,13,int8_u7,7,1,1.0,53,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids associated with this text is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf."
+niah_multikey_3,14,int8_u7,7,2,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,int8_u7,7,2,1.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-52b4-44e8-afab-cd734fe66636.
+niah_multikey_3,16,int8_u7,7,2,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,int8_u7,7,2,1.0,35,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee9795e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,int8_u7,7,2,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,int8_u7,7,2,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,int8_u7,7,0,1.0,20,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]",DRXWX UFUSM OXDDM NOITL VXLXL
+vt,1,int8_u7,7,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,int8_u7,7,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,int8_u7,7,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,int8_u7,7,0,1.0,17,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL TISHG DFDNT EFMSZ
+vt,5,int8_u7,7,0,0.8,17,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV OHZDT PUFNL LWZHQ
+vt,6,int8_u7,7,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,int8_u7,7,1,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,int8_u7,7,1,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,int8_u7,7,1,1.0,19,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ XZTLC
+vt,10,int8_u7,7,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,int8_u7,7,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,int8_u7,7,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,int8_u7,7,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,int8_u7,7,2,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,int8_u7,7,2,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,int8_u7,7,2,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP NIFZB FYTTH
+vt,17,int8_u7,7,2,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,int8_u7,7,2,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,int8_u7,7,2,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,int8_u7,7,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. skirt 3. watch 4. diamond 5. pricing 6. preach 7. bumpy 8. riddle 9. overflight 10. squeal
+cwe,9,int8_u7,7,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. burro 3. torso 4. privilege 5. stole 6. war 7. proctor 8. lift 9. downfall 10. bat
+cwe,11,int8_u7,7,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. skull 2. deployment 3. hill 4. septicaemia 5. handball 6. nectar 7. tonality 8. mariachi 9. beam 10. soprano
+cwe,13,int8_u7,7,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. death 6. snob 7. stack 8. psychiatrist 9. dissect 10. analog
+cwe,19,int8_u7,7,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. publicize 4. laryngitis 5. hear 6. programming 7. kindness 8. inspect 9. oxygen 10. fluffy
+cwe,2,int8_u7,7,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. onset 2. bowl 3. composer 4. drop 5. belligerency 6. imitation 7. marathon 8. cranky 9. beheading 10. misspell
+cwe,3,int8_u7,7,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. rod 3. allow 4. wilderness 5. snap 6. void 7. shrill 8. kaput 9. disprove 10. denominator
+cwe,8,int8_u7,7,1,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. closure 3. fax 4. bull 5. capacity 6. imported 7. jumpsuit 8. abundance 9. tank 10. barbarous
+cwe,10,int8_u7,7,1,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. revascularisation 4. economy 5. throne 6. horde 7. method 8. agreement 9. closing 10. clue
+cwe,6,int8_u7,7,1,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. zombie 3. e-book 4. photograph 5. plagiarism 6. snug 7. mix 8. anywhere 9. aboriginal 10. raspy
+cwe,18,int8_u7,7,1,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. complicity 7. trash 8. broiler 9. idiom 10. know-how
+cwe,0,int8_u7,7,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. saddle 5. bandanna 6. authenticity 7. comptroller 8. adobe 9. parser 10. sulky
+cwe,14,int8_u7,7,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. unify 8. osmosis 9. promote 10. whimsical
+cwe,5,int8_u7,7,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. theme 6. lounge 7. leprosy 8. fertilizer 9. amazement 10. loud
+cwe,4,int8_u7,7,2,1.0,47,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. algebra 4. hemp 5. sniffle 6. refuse 7. skullcap 8. capable 9. behold 10. fiddle
+cwe,12,int8_u7,7,2,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. pigeon 2. fiesta 3. employer 4. ziggurat 5. education 6. assure 7. knot 8. enhance 9. yak 10. profession
+cwe,1,int8_u7,7,2,1.0,45,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]",1. consignment 2. shirt 3. imbalance 4. pressure 5. curtain 6. spring 7. song 8. lifted 9. attic 10. compliment
+cwe,7,int8_u7,7,2,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. evening-wear 2. pop 3. slaw 4. violin 5. oxygen 6. guess 7. suspension 8. century 9. spike 10. randomisation
+cwe,16,int8_u7,7,2,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. waterbed 3. police 4. disruption 5. soccer 6. gripper 7. pike 8. step-grandfather 9. painstaking 10. waterskiing
+cwe,15,int8_u7,7,2,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. pat 2. waistband 3. beverage 4. catamaran 5. perspective 6. polenta 7. force 8. immigration 9. destiny 10. percentage
+niah_multikey_2,2,int4_u7,7,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,int4_u7,7,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,int4_u7,7,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,int4_u7,7,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,int4_u7,7,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,int4_u7,7,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,int4_u7,7,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,int4_u7,7,1,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,int4_u7,7,1,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,int4_u7,7,1,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,int4_u7,7,1,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,int4_u7,7,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,int4_u7,7,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,int4_u7,7,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,int4_u7,7,2,1.0,9,"[""8696054""]",8696054.
+niah_multikey_2,13,int4_u7,7,2,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,int4_u7,7,2,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,int4_u7,7,2,1.0,9,"[""6008781""]",6008781.
+niah_multikey_2,19,int4_u7,7,2,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,int4_u7,7,2,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,int4_u7,7,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,int4_u7,7,0,1.0,36,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f33242d-49ac-4087-8601-5028b8beff3d.
+niah_multikey_3,2,int4_u7,7,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,int4_u7,7,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,int4_u7,7,0,1.0,34,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc2d-eba9-40e1-aa7d-5d964ba17233.
+niah_multikey_3,5,int4_u7,7,0,1.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ff51d9-c9ce-44bd-bc3f-1addda385db5.
+niah_multikey_3,6,int4_u7,7,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,int4_u7,7,1,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,int4_u7,7,1,1.0,34,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-4d80-ba23-6c22e92a7b97.
+niah_multikey_3,9,int4_u7,7,1,1.0,34,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598948f664a.
+niah_multikey_3,10,int4_u7,7,1,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,int4_u7,7,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,int4_u7,7,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c5352649a478.
+niah_multikey_3,13,int4_u7,7,1,1.0,53,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids associated with this text is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf."
+niah_multikey_3,14,int4_u7,7,2,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,int4_u7,7,2,1.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-52b4-44e8-afab-cd734fe66636.
+niah_multikey_3,16,int4_u7,7,2,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,int4_u7,7,2,1.0,35,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee9795e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,int4_u7,7,2,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,int4_u7,7,2,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,int4_u7,7,0,1.0,20,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]",DRXWX UFUSM OXDDM NOITL VXLXL
+vt,1,int4_u7,7,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,int4_u7,7,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,int4_u7,7,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,int4_u7,7,0,1.0,17,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL TISHG DFDNT EFMSZ
+vt,5,int4_u7,7,0,1.0,21,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV KBQBD OHZDT PUFNL LWZHQ
+vt,6,int4_u7,7,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,int4_u7,7,1,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,int4_u7,7,1,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,int4_u7,7,1,1.0,19,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ XZTLC
+vt,10,int4_u7,7,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,int4_u7,7,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,int4_u7,7,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,int4_u7,7,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,int4_u7,7,2,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,int4_u7,7,2,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,int4_u7,7,2,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP NIFZB FYTTH
+vt,17,int4_u7,7,2,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,int4_u7,7,2,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,int4_u7,7,2,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,int4_u7,7,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. skirt 3. watch 4. overflight 5. diamond 6. preach 7. squeal 8. pricing 9. riddle 10. bumpy
+cwe,9,int4_u7,7,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. burro 3. torso 4. lift 5. privilege 6. war 7. proctor 8. stole 9. downfall 10. bat
+cwe,11,int4_u7,7,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. hill 2. deployment 3. septicaemia 4. skull 5. handball 6. nectar 7. tonality 8. mariachi 9. beam 10. soprano
+cwe,13,int4_u7,7,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. death 6. snob 7. stack 8. psychiatrist 9. dissect 10. analog
+cwe,19,int4_u7,7,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. publicize 4. laryngitis 5. programming 6. hear 7. oxygen 8. kindness 9. inspect 10. fluffy
+cwe,2,int4_u7,7,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. onset 2. bowl 3. composer 4. beheading 5. marathon 6. drop 7. belligerency 8. cranky 9. imitation 10. misspell
+cwe,3,int4_u7,7,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. allow 3. rod 4. wilderness 5. snap 6. void 7. shrill 8. kaput 9. disprove 10. denominator
+cwe,8,int4_u7,7,1,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. fax 3. bull 4. imported 5. closure 6. jumpsuit 7. capacity 8. abundance 9. tank 10. barbarous
+cwe,10,int4_u7,7,1,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. revascularisation 4. throne 5. economy 6. horde 7. method 8. agreement 9. closing 10. clue
+cwe,6,int4_u7,7,1,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. e-book 3. zombie 4. photograph 5. plagiarism 6. snug 7. mix 8. anywhere 9. aboriginal 10. raspy
+cwe,18,int4_u7,7,1,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. idiom 7. trash 8. complicity 9. know-how 10. broiler
+cwe,0,int4_u7,7,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. saddle 5. authenticity 6. comptroller 7. bandanna 8. adobe 9. parser 10. sulky
+cwe,14,int4_u7,7,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. osmosis 8. promote 9. unify 10. whimsical
+cwe,5,int4_u7,7,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. theme 6. loud 7. lounge 8. fertilizer 9. amazement 10. leprosy
+cwe,4,int4_u7,7,2,1.0,47,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. algebra 4. hemp 5. sniffle 6. refuse 7. skullcap 8. capable 9. behold 10. fiddle
+cwe,12,int4_u7,7,2,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. pigeon 2. fiesta 3. employer 4. education 5. assure 6. ziggurat 7. knot 8. profession 9. yak 10. enhance
+cwe,1,int4_u7,7,2,1.0,45,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]",1. shirt 2. imbalance 3. consignment 4. pressure 5. spring 6. curtain 7. lifted 8. song 9. attic 10. compliment
+cwe,7,int4_u7,7,2,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. evening-wear 2. pop 3. slaw 4. violin 5. oxygen 6. guess 7. suspension 8. century 9. randomisation 10. spike
+cwe,16,int4_u7,7,2,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. waterbed 3. soccer 4. disruption 5. police 6. gripper 7. pike 8. step-grandfather 9. waterskiing 10. painstaking
+cwe,15,int4_u7,7,2,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. polenta 2. waistband 3. catamaran 4. beverage 5. percentage 6. perspective 7. force 8. immigration 9. destiny 10. pat
+niah_multikey_2,2,kivi2_u7,7,0,1.0,9,"[""2194801""]",2194801.
+niah_multikey_2,17,kivi2_u7,7,0,1.0,9,"[""5126595""]",5126595.
+niah_multikey_2,18,kivi2_u7,7,0,1.0,9,"[""7787310""]",7787310.
+niah_multikey_2,6,kivi2_u7,7,0,1.0,9,"[""3605071""]",3605071.
+niah_multikey_2,3,kivi2_u7,7,0,1.0,9,"[""9344540""]",9344540.
+niah_multikey_2,4,kivi2_u7,7,0,1.0,9,"[""7559766""]",7559766.
+niah_multikey_2,14,kivi2_u7,7,0,1.0,9,"[""7851404""]",7851404.
+niah_multikey_2,16,kivi2_u7,7,1,1.0,9,"[""1622329""]",1622329.
+niah_multikey_2,10,kivi2_u7,7,1,1.0,9,"[""2871488""]",2871488.
+niah_multikey_2,12,kivi2_u7,7,1,1.0,9,"[""1418175""]",1418175.
+niah_multikey_2,9,kivi2_u7,7,1,1.0,9,"[""3404091""]",3404091.
+niah_multikey_2,0,kivi2_u7,7,1,1.0,9,"[""6403886""]",6403886.
+niah_multikey_2,5,kivi2_u7,7,1,1.0,9,"[""6777340""]",6777340.
+niah_multikey_2,1,kivi2_u7,7,1,1.0,9,"[""4995789""]",4995789.
+niah_multikey_2,7,kivi2_u7,7,2,1.0,9,"[""8696054""]",8696054.
+niah_multikey_2,13,kivi2_u7,7,2,1.0,9,"[""7833061""]",7833061.
+niah_multikey_2,11,kivi2_u7,7,2,1.0,9,"[""6053293""]",6053293.
+niah_multikey_2,15,kivi2_u7,7,2,0.0,9,"[""6008781""]",6008788.
+niah_multikey_2,19,kivi2_u7,7,2,1.0,9,"[""3119085""]",3119085.
+niah_multikey_2,8,kivi2_u7,7,2,1.0,9,"[""8864546""]",8864546.
+niah_multikey_3,0,kivi2_u7,7,0,1.0,35,"[""5894f7f1-39b8-4bb2-b596-ca7cef4afa88""]",: 5894f7f1-39b8-4bb2-b596-ca7cef4afa88.
+niah_multikey_3,1,kivi2_u7,7,0,0.0,37,"[""1f33242d-49ac-4087-8601-5028b8beff3d""]",: 1f3324d2-4587-4087-8601-5028b8beff3d.
+niah_multikey_3,2,kivi2_u7,7,0,1.0,36,"[""d2c7bffb-6118-433b-882c-cd1e6c93a791""]",: d2c7bffb-6118-433b-882c-cd1e6c93a791.
+niah_multikey_3,3,kivi2_u7,7,0,1.0,35,"[""6f14b3f6-d867-488b-bff6-b824152aeaec""]",6f14b3f6-d867-488b-bff6-b824152aeaec.
+niah_multikey_3,4,kivi2_u7,7,0,0.0,31,"[""f633cc2d-eba9-40e1-aa7d-5d964ba17233""]",: f633cc23-eba9-40e1-aa7d-23237233.
+niah_multikey_3,5,kivi2_u7,7,0,0.0,31,"[""57ff51d9-c9ce-44bd-bc3f-1addda385db5""]",: 57ffff1d9-c9ce-44bd-3fcb-1addda385db5.
+niah_multikey_3,6,kivi2_u7,7,0,1.0,36,"[""e6e59b32-ac5f-42ef-8085-c1471e910f36""]",: e6e59b32-ac5f-42ef-8085-c1471e910f36.
+niah_multikey_3,7,kivi2_u7,7,1,1.0,39,"[""9027e770-2460-40d2-9048-83c191519998""]",: 9027e770-2460-40d2-9048-83c191519998.
+niah_multikey_3,8,kivi2_u7,7,1,0.0,35,"[""ceae1325-ea07-4d80-ba23-6c22e92a7b97""]",: ceae1325-ea07-430b-839e-6c22e93019b7.
+niah_multikey_3,9,kivi2_u7,7,1,0.0,33,"[""123b31cf-9ee3-49ff-b1bd-b598948f664a""]",123b31cf-9ee3-49ff-b1bd-b598fc96664a.
+niah_multikey_3,10,kivi2_u7,7,1,1.0,35,"[""a9660a5a-6ecf-4ed2-9861-c9f39e44e98c""]",a9660a5a-6ecf-4ed2-9861-c9f39e44e98c.
+niah_multikey_3,11,kivi2_u7,7,1,1.0,35,"[""2c7dd667-f664-4720-afdd-b26a13106665""]",2c7dd667-f664-4720-afdd-b26a13106665.
+niah_multikey_3,12,kivi2_u7,7,1,0.0,38,"[""32495cff-89e2-4f24-a42c-0aea23d7263d""]",2d6b8a4e-18a7-4609-9b02-c5352649a478.
+niah_multikey_3,13,kivi2_u7,7,1,1.0,62,"[""4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf""]","not given. However, one of the special magic uuids associated with this text is 4e80d10b-fd0e-40b6-80f7-924b7bd7b4bf. I will remember this for the quiz."
+niah_multikey_3,14,kivi2_u7,7,2,1.0,37,"[""845a91b8-a172-4883-9971-9e00e4ad5e9b""]",845a91b8-a172-4883-9971-9e00e4ad5e9b.
+niah_multikey_3,15,kivi2_u7,7,2,0.0,33,"[""289ac251-52b4-44e8-afab-cd734fe66636""]",289ac251-5244-44e8-afab-cd734fe66636.
+niah_multikey_3,16,kivi2_u7,7,2,1.0,34,"[""e6267164-d361-4b3a-bcff-ae922c435667""]",e6267164-d361-4b3a-bcff-ae922c435667.
+niah_multikey_3,17,kivi2_u7,7,2,0.0,34,"[""eee9795e-a308-4e48-a4e5-b5b0d25ad576""]",eee975e-a308-4e48-a4e5-b5b0d25ad576.
+niah_multikey_3,18,kivi2_u7,7,2,1.0,35,"[""a1c16b96-baab-49f2-850b-70737f13de67""]",: a1c16b96-baab-49f2-850b-70737f13de67.
+niah_multikey_3,19,kivi2_u7,7,2,1.0,37,"[""3d134526-69d7-4427-972d-5d57669be896""]",3d134526-69d7-4427-972d-5d57669be896.
+vt,0,kivi2_u7,7,0,1.0,20,"[""DRXWX"", ""UFUSM"", ""OXDDM"", ""NOITL"", ""VXLXL""]",DRXWX UFUSM OXDDM NOITL VXLXL
+vt,1,kivi2_u7,7,0,1.0,20,"[""KIMBV"", ""KUYAW"", ""OMYHK"", ""XVNTU"", ""XMHMK""]",KIMBV KUYAW OMYHK XVNTU XMHMK
+vt,2,kivi2_u7,7,0,1.0,17,"[""GCAOZ"", ""JQUQT"", ""YFADD"", ""ROFST"", ""EPTCV""]",GCAOZ JQUQT YFADD ROFST EPTCV
+vt,3,kivi2_u7,7,0,1.0,18,"[""QAKML"", ""JXLDE"", ""NQQXU"", ""MVPIG"", ""YHLTO""]",QAKML JXLDE NQQXU MVPIG YHLTO
+vt,4,kivi2_u7,7,0,1.0,25,"[""MUCFR"", ""HPMNL"", ""TISHG"", ""DFDNT"", ""EFMSZ""]",MUCFR HPMNL HPMNL (assigned twice) TISHG DFDNT EFMSZ
+vt,5,kivi2_u7,7,0,1.0,21,"[""EBYMV"", ""KBQBD"", ""OHZDT"", ""PUFNL"", ""LWZHQ""]",EBYMV OHZDT PUFNL LWZHQ KBQBD
+vt,6,kivi2_u7,7,0,1.0,16,"[""RYLOQ"", ""XVBEH"", ""TOHDR"", ""SYNMC"", ""BLIGC""]",RYLOQ XVBEH TOHDR SYNMC BLIGC
+vt,7,kivi2_u7,7,1,1.0,19,"[""KTACG"", ""DUWVA"", ""WMBNQ"", ""MLBGD"", ""HWMAQ""]",KTACG DUWVA WMBNQ MLBGD HWMAQ
+vt,8,kivi2_u7,7,1,1.0,17,"[""XNWWH"", ""UKYNV"", ""HHPZM"", ""DOIOO"", ""LIESO""]",XNWWH UKYNV HHPZM DOIOO LIESO
+vt,9,kivi2_u7,7,1,0.8,30,"[""SKREM"", ""ZISQW"", ""WWJIS"", ""TWABQ"", ""XZTLC""]",SKREM ZISQW WWJIS TWABQ TWABQ (assigned twice due to VAR TWABQ
+vt,10,kivi2_u7,7,1,1.0,20,"[""LGGAU"", ""XRELI"", ""PQLGV"", ""FKMGO"", ""OZHZR""]",LGGAU XRELI PQLGV FKMGO OZHZR
+vt,11,kivi2_u7,7,1,1.0,21,"[""JDXIK"", ""FUWJN"", ""HEXYZ"", ""HWUMB"", ""TFRRK""]",JDXIK FUWJN HEXYZ HWUMB TFRRK
+vt,12,kivi2_u7,7,1,1.0,21,"[""VXHKD"", ""YHMCX"", ""DLRTY"", ""KTEKC"", ""MKYAJ""]",VXHKD YHMCX DLRTY KTEKC MKYAJ
+vt,13,kivi2_u7,7,1,1.0,16,"[""OBTFF"", ""WIDXA"", ""WDDGE"", ""RAAUG"", ""IEBTN""]",OBTFF WIDXA WDDGE RAAUG IEBTN
+vt,14,kivi2_u7,7,2,1.0,18,"[""LXIDD"", ""QPSJP"", ""HNLUC"", ""RWOWL"", ""XKVKS""]",LXIDD QPSJP HNLUC RWOWL XKVKS
+vt,15,kivi2_u7,7,2,1.0,18,"[""KXBHI"", ""CNEMW"", ""JOCHF"", ""LOTQR"", ""OPRSA""]",KXBHI CNEMW JOCHF LOTQR OPRSA
+vt,16,kivi2_u7,7,2,1.0,18,"[""WETBC"", ""LLPKF"", ""NICRP"", ""NIFZB"", ""FYTTH""]",WETBC LLPKF NICRP NIFZB FYTTH
+vt,17,kivi2_u7,7,2,1.0,21,"[""HKZEY"", ""LRJLC"", ""LKCWT"", ""FUBQN"", ""FUJYQ""]",HKZEY LRJLC LKCWT FUBQN FUJYQ
+vt,18,kivi2_u7,7,2,1.0,20,"[""ILMQU"", ""PJBMA"", ""JHQZC"", ""PJPYT"", ""BXOEP""]",ILMQU PJBMA JHQZC PJPYT BXOEP
+vt,19,kivi2_u7,7,2,1.0,19,"[""BQIIO"", ""KGWZP"", ""DCRXI"", ""RRDSC"", ""OQIDS""]",BQIIO KGWZP DCRXI RRDSC OQIDS
+cwe,17,kivi2_u7,7,0,1.0,47,"[""pricing"", ""preach"", ""riddle"", ""diamond"", ""debt"", ""squeal"", ""watch"", ""overflight"", ""skirt"", ""bumpy""]",1. debt 2. watch 3. skirt 4. overflight 5. preach 6. diamond 7. squeal 8. pricing 9. riddle 10. bumpy
+cwe,9,kivi2_u7,7,0,1.0,45,"[""war"", ""privilege"", ""mattress"", ""torso"", ""proctor"", ""burro"", ""lift"", ""bat"", ""downfall"", ""stole""]",1. mattress 2. burro 3. torso 4. lift 5. privilege 6. proctor 7. stole 8. war 9. bat 10. downfall
+cwe,11,kivi2_u7,7,0,1.0,51,"[""beam"", ""soprano"", ""tonality"", ""mariachi"", ""skull"", ""septicaemia"", ""deployment"", ""handball"", ""hill"", ""nectar""]",1. skull 2. deployment 3. hill 4. septicaemia 5. handball 6. tonality 7. mariachi 8. nectar 9. beam 10. soprano
+cwe,13,kivi2_u7,7,0,1.0,48,"[""stack"", ""analog"", ""death"", ""snob"", ""gymnastics"", ""match"", ""bicycle"", ""psychiatrist"", ""routine"", ""dissect""]",1. routine 2. gymnastics 3. bicycle 4. match 5. death 6. psychiatrist 7. snob 8. stack 9. analog 10. dissect
+cwe,19,kivi2_u7,7,0,1.0,49,"[""fluffy"", ""programming"", ""cacao"", ""hear"", ""pantology"", ""laryngitis"", ""publicize"", ""inspect"", ""kindness"", ""oxygen""]",1. cacao 2. pantology 3. laryngitis 4. publicize 5. hear 6. programming 7. kindness 8. inspect 9. oxygen 10. fluffy
+cwe,2,kivi2_u7,7,0,1.0,51,"[""imitation"", ""drop"", ""cranky"", ""belligerency"", ""composer"", ""beheading"", ""misspell"", ""onset"", ""bowl"", ""marathon""]",1. bowl 2. composer 3. onset 4. drop 5. beheading 6. imitation 7. marathon 8. belligerency 9. cranky 10. misspell
+cwe,3,kivi2_u7,7,0,1.0,48,"[""disprove"", ""denominator"", ""kaput"", ""allow"", ""rod"", ""wilderness"", ""pigpen"", ""shrill"", ""snap"", ""void""]",1. pigpen 2. wilderness 3. rod 4. allow 5. snap 6. void 7. shrill 8. disprove 9. kaput 10. denominator
+cwe,8,kivi2_u7,7,1,1.0,46,"[""abundance"", ""barbarous"", ""tank"", ""fax"", ""capacity"", ""closure"", ""jumpsuit"", ""imported"", ""bull"", ""bed""]",1. bed 2. closure 3. capacity 4. tank 5. fax 6. jumpsuit 7. abundance 8. bull 9. imported 10. barbarous
+cwe,10,kivi2_u7,7,1,1.0,45,"[""economy"", ""closing"", ""clue"", ""throne"", ""revascularisation"", ""agreement"", ""absorbing"", ""horde"", ""poll"", ""method""]",1. poll 2. absorbing 3. revascularisation 4. economy 5. throne 6. horde 7. method 8. agreement 9. closing 10. clue
+cwe,6,kivi2_u7,7,1,1.0,51,"[""raspy"", ""troop"", ""aboriginal"", ""snug"", ""e-book"", ""anywhere"", ""photograph"", ""plagiarism"", ""zombie"", ""mix""]",1. troop 2. e-book 3. zombie 4. photograph 5. aboriginal 6. snug 7. mix 8. plagiarism 9. anywhere 10. raspy
+cwe,18,kivi2_u7,7,1,1.0,51,"[""broiler"", ""complicity"", ""carp"", ""ankle"", ""know-how"", ""trash"", ""asphalt"", ""idiom"", ""screamer"", ""timer""]",1. ankle 2. timer 3. carp 4. screamer 5. asphalt 6. complicity 7. know-how 8. trash 9. broiler 10. idiom
+cwe,0,kivi2_u7,7,1,1.0,47,"[""authenticity"", ""tooth"", ""book"", ""retina"", ""sulky"", ""adobe"", ""parser"", ""bandanna"", ""saddle"", ""comptroller""]",1. book 2. retina 3. tooth 4. bandanna 5. comptroller 6. adobe 7. parser 8. saddle 9. authenticity 10. sulky
+cwe,14,kivi2_u7,7,1,1.0,49,"[""whimsical"", ""flight"", ""muscle"", ""self"", ""unify"", ""runway"", ""promote"", ""undertake"", ""speakerphone"", ""osmosis""]",1. self 2. speakerphone 3. flight 4. runway 5. muscle 6. undertake 7. unify 8. osmosis 9. promote 10. whimsical
+cwe,5,kivi2_u7,7,1,1.0,49,"[""fertilizer"", ""tomb"", ""amazement"", ""professor"", ""rambler"", ""lounge"", ""loud"", ""shoehorn"", ""leprosy"", ""theme""]",1. professor 2. tomb 3. shoehorn 4. rambler 5. lounge 6. amazement 7. fertilizer 8. loud 9. theme 10. leprosy
+cwe,4,kivi2_u7,7,2,1.0,47,"[""capable"", ""fiddle"", ""refuse"", ""memorize"", ""hemp"", ""skullcap"", ""sniffle"", ""behold"", ""algebra"", ""chemistry""]",1. memorize 2. chemistry 3. algebra 4. sniffle 5. refuse 6. skullcap 7. hemp 8. capable 9. behold 10. fiddle
+cwe,12,kivi2_u7,7,2,1.0,49,"[""yak"", ""ziggurat"", ""education"", ""enhance"", ""assure"", ""knot"", ""profession"", ""fiesta"", ""pigeon"", ""employer""]",1. education 2. profession 3. pigeon 4. fiesta 5. employer 6. assure 7. ziggurat 8. knot 9. enhance 10. yak
+cwe,1,kivi2_u7,7,2,0.9,68,"[""spring"", ""consignment"", ""song"", ""shirt"", ""compliment"", ""curtain"", ""pressure"", ""lifted"", ""imbalance"", ""attic""]","1. consignment 2. shirt 3. pressure 4. curtain 5. imbalance 6. spring 7. song 8. lifted 9. attic 10. curtain (Note: The list is not in order of frequency, but the top 10 words are consistent.)"
+cwe,7,kivi2_u7,7,2,1.0,47,"[""spike"", ""evening-wear"", ""century"", ""violin"", ""randomisation"", ""suspension"", ""pop"", ""oxygen"", ""slaw"", ""guess""]",1. evening-wear 2. slaw 3. pop 4. suspension 5. oxygen 6. violin 7. guess 8. century 9. spike 10. randomisation
+cwe,16,kivi2_u7,7,2,1.0,54,"[""soccer"", ""pike"", ""step-grandfather"", ""communicant"", ""disruption"", ""gripper"", ""police"", ""waterbed"", ""painstaking"", ""waterskiing""]",1. communicant 2. disruption 3. police 4. waterbed 5. soccer 6. gripper 7. pike 8. step-grandfather 9. waterskiing 10. painstaking
+cwe,15,kivi2_u7,7,2,1.0,47,"[""destiny"", ""percentage"", ""perspective"", ""pat"", ""force"", ""waistband"", ""immigration"", ""catamaran"", ""beverage"", ""polenta""]",1. pat 2. beverage 3. waistband 4. catamaran 5. percentage 6. destiny 7. force 8. immigration 9. perspective 10. polenta

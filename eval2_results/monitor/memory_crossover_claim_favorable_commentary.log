@@ -1,0 +1,4 @@
+[22:55:46] THROTTLE: 0x0000000000000004 (sw_power_cap)
+[22:57:41] Monitor stopped (399 samples)
+[22:57:41] Done: memory_crossover_claim_favorable_samples.csv (399 samples)
+[22:57:41] By phase: prefill 66.9 W / 98.2% util (n=355); decode 65.1 W / 91.1% util (n=22); idle 16.7 W / 6.9% util (n=22)

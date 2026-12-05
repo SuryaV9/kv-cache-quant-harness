@@ -76,6 +76,7 @@ def summarize(rel: pd.DataFrame) -> pd.DataFrame:
     out["cells"] = rel.groupby("dtype").size()
     out["cells_only_quantized_fits"] = rel.groupby("dtype")["only_quantized_fits"].sum().astype(int)
     out["cells_quantized_oom"] = (~rel["fitted"]).groupby(rel["dtype"]).sum().astype(int)
+    out["cells_both_oom"] = (~rel["fitted"] & ~rel["fitted_base"]).groupby(rel["dtype"]).sum().astype(int)
     return out
 
 

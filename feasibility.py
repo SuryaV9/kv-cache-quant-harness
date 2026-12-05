@@ -485,6 +485,82 @@ def recommend_dtype(rows, target_context, quality_threshold=None,
 # Report assembly + CLI
 # ─────────────────────────────────────────────────────────────────────────
 
+def recommend_serving(candidates, users_needed, min_score=None, max_score_drop=0.02, base=None):
+    """Pick the cache to serve `users_needed` users at the lowest energy per correct answer (E5).
+
+    candidates: dicts with name, users (its limit), score, J_per_correct (at its limit) and, for the
+    E1 check, J_per_request_equal (at the 16-bit cache's user count). `base` names the 16-bit cache;
+    min_score defaults to the base score minus max_score_drop.
+
+    E1 (break-even rule): energy per request barely moves with the number of users, so a cache's
+    J_per_correct at its limit also holds at fewer users, and when the 16-bit cache fits, a cache
+    that is not cheaper per request at equal users cannot pay: it is skipped before comparing.
+    """
+    by = {c["name"]: c for c in candidates}
+    b = by.get(base) if base else None
+    if min_score is None:
+        min_score = (b["score"] - max_score_drop) if b else 0.0
+    out = {"users_needed": users_needed, "min_score": round(min_score, 3), "considered": []}
+    base_fits = bool(b and b["users"] >= users_needed)
+    pool = []
+    for c in candidates:
+        row = {"name": c["name"], "users": c["users"], "score": c["score"], "J_per_correct": c["J_per_correct"]}
+        if c["users"] < users_needed:
+            row["skipped"] = f"fits {c['users']} users, {users_needed} needed"
+        elif c["score"] < min_score:
+            row["skipped"] = f"score {c['score']} below {round(min_score, 3)}"
+        elif base_fits and c is not b and c.get("J_per_request_equal") is not None \
+                and c["J_per_request_equal"] >= b["J_per_request_equal"]:
+            row["skipped"] = (f"cannot pay (E1): {c['J_per_request_equal']} J/request at {b['users']} users "
+                              f"vs {b['J_per_request_equal']} for {base}")
+        else:
+            pool.append(c)
+        out["considered"].append(row)
+    if not pool:
+        out["recommended"] = None
+        out["reasoning"] = "No cache serves this many users at the quality bar."
+        return out
+    best = min(pool, key=lambda c: c["J_per_correct"])
+    out["recommended"] = best["name"]
+    ref = f"; {100 * (best['J_per_correct'] / b['J_per_correct'] - 1):+.0f}% vs {base}" if b and best is not b else ""
+    out["reasoning"] = (f"{best['name']}: lowest energy per correct answer ({best['J_per_correct']} J{ref}) "
+                        f"among caches that fit {users_needed} users with score >= {round(min_score, 3)}.")
+    return out
+
+
+def serving_candidates(res_dir):
+    """Candidate groups from the novelty run folders (serve_eval.py and kivi_official.py output).
+    Official KIVI: quality from the 1-user run (no padding), energy from the batched run minus the
+    padding share recorded in NOVELTY_RESULTS_SCORED.md (about 2%)."""
+    res = Path(res_dir)
+    load = lambda rel: json.loads((res / rel).read_text())["by_cache"] if (res / rel).exists() else {}
+    groups = {}
+    for name, rel, eq in (("Mistral-7B 4K, harness caches", "e2_mistral_4k/serve_summary.json", "_u7"),
+                          ("Qwen2.5-3B 8K, harness caches", "e2_qwen_8k/serve_summary.json", "_eq")):
+        d = load(rel)
+        if not d:
+            continue
+        base_users = d.get("bf16", {}).get("users")
+        groups[name] = [{"name": k, "users": v["users"], "score": v["score"], "J_per_correct": v["J_per_correct"],
+                         "J_per_request_equal": (v if k == "bf16" else d.get(k + eq, {})).get("J_per_request")}
+                        for k, v in d.items() if not k.endswith(eq) and v.get("J_per_correct")]
+        if base_users is None:
+            groups.pop(name)
+    batched, single = load("kivi_official_mistral/serve/serve_summary.json"), load("kivi_official_mistral_b1/serve/serve_summary.json")
+    if batched and single:
+        pad = 0.98
+        fp, k4, k7 = batched.get("fp16_u4"), batched.get("kivi2_u4"), batched.get("kivi2_u7")
+        if fp and k4 and k7:
+            groups["Mistral-7B 4K, official KIVI code"] = [
+                {"name": "fp16", "users": fp["users"], "score": single["fp16_u1"]["score"],
+                 "J_per_correct": round(pad * fp["J_per_request"] / single["fp16_u1"]["score"], 1),
+                 "J_per_request_equal": round(pad * fp["J_per_request"], 1)},
+                {"name": "kivi2", "users": k7["users"], "score": single["kivi2_u1"]["score"],
+                 "J_per_correct": round(pad * k7["J_per_request"] / single["kivi2_u1"]["score"], 1),
+                 "J_per_request_equal": round(pad * k4["J_per_request"], 1)}]
+    return groups
+
+
 def save_feasibility_report(rows, gpu_name, model_id, out_dir,
                              default_context=None, default_quality_threshold=0.8,
                              batch=1, baseline="bf16"):

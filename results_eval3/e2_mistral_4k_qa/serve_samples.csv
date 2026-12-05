@@ -1,0 +1,81 @@
+task,index,label,users,batch_no,score,answer_tokens,expected,output
+qa_1,1,bf16,7,0,1.0,20,"[""10th and 11th centuries"", ""in the 10th and 11th centuries"", ""10th and 11th centuries"", ""10th and 11th centuries""]",The Normans were in Normandy from the 10th and 11th centuries.
+qa_1,17,bf16,7,0,1.0,5,"[""Seljuk Turks"", ""the Pechenegs, the Bulgars, and especially the Seljuk Turks"", ""the Seljuk Turks""]",Seljuk Turks
+qa_1,12,bf16,7,0,1.0,3,"[""Seine"", ""Epte"", ""Seine""]",River Epte
+qa_1,18,bf16,7,0,0.0,32,"[""1050s"", ""in the 1050s"", ""in the 1050s""]","The documents do not provide an exact year for Hervé serving as a Byzantine general, but it is stated that he served in the 10"
+qa_1,0,bf16,7,0,1.0,1,"[""France"", ""France"", ""France"", ""France""]",France
+qa_1,11,bf16,7,0,1.0,6,"[""King Charles III"", ""King Charles III"", ""King Charles III""]",King Charles III of West Francia
+qa_1,6,bf16,7,0,0.0,30,"[""Richard I"", ""Richard I"", ""Richard I""]",Rollo (initially as a Viking ruler) and later the descendants of Rollo's Vikings and their Frankish wives.
+qa_1,7,bf16,7,1,1.0,7,"[""Catholic"", ""Catholic orthodoxy"", ""Catholic""]",Catholicism (Christianity)
+qa_1,10,bf16,7,1,1.0,4,"[""911"", ""911"", ""911""]",911
+qa_1,16,bf16,7,1,1.0,4,"[""fighting horsemen"", ""fighting horsemen"", ""fighting horsemen""]",Fighting horsemen
+qa_1,14,bf16,7,1,1.0,7,"[""Catholicism"", ""Catholicism"", ""Catholicism""]",Catholicism (Christianity)
+qa_1,5,bf16,7,1,1.0,5,"[""William the Conqueror"", ""William the Conqueror"", ""William the Conqueror""]",William the Conqueror
+qa_1,3,bf16,7,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,13,bf16,7,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,9,bf16,7,2,1.0,4,"[""9th century"", ""9th century"", ""9th century""]",9th century
+qa_1,2,bf16,7,2,0.0,7,"[""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway""]","Denmark, Iceland, Norway"
+qa_1,19,bf16,7,2,1.0,9,"[""1060s"", ""In the 1060s"", ""In the 1060s""]",In the 1060s.
+qa_1,15,bf16,7,2,0.0,2,"[""north"", ""the north"", ""north""]",Normandy
+qa_1,4,bf16,7,2,1.0,5,"[""10th century"", ""the first half of the 10th century"", ""10th"", ""10th""]",10th century
+qa_1,8,bf16,7,2,0.0,6,"[""Viking"", ""Norseman, Viking"", ""Norseman, Viking""]",Northman or Norseman
+qa_1,1,int8,9,0,1.0,20,"[""10th and 11th centuries"", ""in the 10th and 11th centuries"", ""10th and 11th centuries"", ""10th and 11th centuries""]",The Normans were in Normandy from the 10th and 11th centuries.
+qa_1,17,int8,9,0,1.0,5,"[""Seljuk Turks"", ""the Pechenegs, the Bulgars, and especially the Seljuk Turks"", ""the Seljuk Turks""]",Seljuk Turks
+qa_1,12,int8,9,0,1.0,3,"[""Seine"", ""Epte"", ""Seine""]",River Epte
+qa_1,18,int8,9,0,0.0,32,"[""1050s"", ""in the 1050s"", ""in the 1050s""]","The documents do not provide an exact year for Hervé serving as a Byzantine general, but it is stated that he served in the 10"
+qa_1,0,int8,9,0,1.0,1,"[""France"", ""France"", ""France"", ""France""]",France
+qa_1,11,int8,9,0,1.0,6,"[""King Charles III"", ""King Charles III"", ""King Charles III""]",King Charles III of West Francia
+qa_1,6,int8,9,0,0.0,30,"[""Richard I"", ""Richard I"", ""Richard I""]",Rollo (initially as a Viking ruler) and later the descendants of Rollo's Vikings and their Frankish wives.
+qa_1,7,int8,9,0,1.0,7,"[""Catholic"", ""Catholic orthodoxy"", ""Catholic""]",Catholicism (Christianity)
+qa_1,10,int8,9,0,1.0,4,"[""911"", ""911"", ""911""]",911
+qa_1,16,int8,9,1,1.0,5,"[""fighting horsemen"", ""fighting horsemen"", ""fighting horsemen""]",Fighting horsemen.
+qa_1,14,int8,9,1,1.0,7,"[""Catholicism"", ""Catholicism"", ""Catholicism""]",Catholicism (Christianity)
+qa_1,5,int8,9,1,1.0,5,"[""William the Conqueror"", ""William the Conqueror"", ""William the Conqueror""]",William the Conqueror
+qa_1,3,int8,9,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,13,int8,9,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,9,int8,9,1,1.0,4,"[""9th century"", ""9th century"", ""9th century""]",9th century
+qa_1,2,int8,9,1,0.0,7,"[""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway""]","Denmark, Iceland, Norway"
+qa_1,19,int8,9,1,1.0,9,"[""1060s"", ""In the 1060s"", ""In the 1060s""]",In the 1060s.
+qa_1,15,int8,9,1,0.0,2,"[""north"", ""the north"", ""north""]",Normandy
+qa_1,4,int8,9,2,1.0,5,"[""10th century"", ""the first half of the 10th century"", ""10th"", ""10th""]",10th century
+qa_1,8,int8,9,2,0.0,6,"[""Viking"", ""Norseman, Viking"", ""Norseman, Viking""]",Northman or Norseman
+qa_1,1,int4,11,0,1.0,20,"[""10th and 11th centuries"", ""in the 10th and 11th centuries"", ""10th and 11th centuries"", ""10th and 11th centuries""]",The Normans were in Normandy from the 10th and 11th centuries.
+qa_1,17,int4,11,0,1.0,5,"[""Seljuk Turks"", ""the Pechenegs, the Bulgars, and especially the Seljuk Turks"", ""the Seljuk Turks""]",Seljuk Turks
+qa_1,12,int4,11,0,1.0,3,"[""Seine"", ""Epte"", ""Seine""]",River Epte
+qa_1,18,int4,11,0,0.0,32,"[""1050s"", ""in the 1050s"", ""in the 1050s""]","The documents do not provide an exact year for Hervé serving as a Byzantine general, but it is stated that he served in the 10"
+qa_1,0,int4,11,0,1.0,1,"[""France"", ""France"", ""France"", ""France""]",France
+qa_1,11,int4,11,0,1.0,6,"[""King Charles III"", ""King Charles III"", ""King Charles III""]",King Charles III of West Francia
+qa_1,6,int4,11,0,0.0,20,"[""Richard I"", ""Richard I"", ""Richard I""]",Rollo (Viking ruler) and his descendants (Dukes of Normandy)
+qa_1,7,int4,11,0,1.0,7,"[""Catholic"", ""Catholic orthodoxy"", ""Catholic""]",Catholicism (Christianity)
+qa_1,10,int4,11,0,1.0,4,"[""911"", ""911"", ""911""]",911
+qa_1,16,int4,11,0,1.0,4,"[""fighting horsemen"", ""fighting horsemen"", ""fighting horsemen""]",Fighting horsemen
+qa_1,14,int4,11,0,1.0,7,"[""Catholicism"", ""Catholicism"", ""Catholicism""]",Catholicism (Christianity)
+qa_1,5,int4,11,1,1.0,5,"[""William the Conqueror"", ""William the Conqueror"", ""William the Conqueror""]",William the Conqueror
+qa_1,3,int4,11,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,13,int4,11,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,9,int4,11,1,1.0,4,"[""9th century"", ""9th century"", ""9th century""]",9th century
+qa_1,2,int4,11,1,0.0,7,"[""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway""]","Denmark, Iceland, Norway"
+qa_1,19,int4,11,1,1.0,9,"[""1060s"", ""In the 1060s"", ""In the 1060s""]",In the 1060s.
+qa_1,15,int4,11,1,0.0,2,"[""north"", ""the north"", ""north""]",Normandy
+qa_1,4,int4,11,1,1.0,5,"[""10th century"", ""the first half of the 10th century"", ""10th"", ""10th""]",10th century
+qa_1,8,int4,11,1,0.0,6,"[""Viking"", ""Norseman, Viking"", ""Norseman, Viking""]",Northman or Norseman
+qa_1,1,kivi2,10,0,1.0,20,"[""10th and 11th centuries"", ""in the 10th and 11th centuries"", ""10th and 11th centuries"", ""10th and 11th centuries""]",The Normans were in Normandy in the 10th and 11th centuries.
+qa_1,17,kivi2,10,0,1.0,5,"[""Seljuk Turks"", ""the Pechenegs, the Bulgars, and especially the Seljuk Turks"", ""the Seljuk Turks""]",Seljuk Turks
+qa_1,12,kivi2,10,0,1.0,3,"[""Seine"", ""Epte"", ""Seine""]",River Epte
+qa_1,18,kivi2,10,0,1.0,32,"[""1050s"", ""in the 1050s"", ""in the 1050s""]","The given documents do not provide an exact year for Hervé serving as a Byzantine general, but it was in the 1050s"
+qa_1,0,kivi2,10,0,1.0,1,"[""France"", ""France"", ""France"", ""France""]",France
+qa_1,11,kivi2,10,0,1.0,6,"[""King Charles III"", ""King Charles III"", ""King Charles III""]",King Charles III of West Francia
+qa_1,6,kivi2,10,0,0.0,23,"[""Richard I"", ""Richard I"", ""Richard I""]","Rollo (initially), then the descendants of Rollo's Vikings and their Frankish wives."
+qa_1,7,kivi2,10,0,1.0,7,"[""Catholic"", ""Catholic orthodoxy"", ""Catholic""]",Catholicism (Christianity)
+qa_1,10,kivi2,10,0,1.0,4,"[""911"", ""911"", ""911""]",911
+qa_1,16,kivi2,10,0,1.0,4,"[""fighting horsemen"", ""fighting horsemen"", ""fighting horsemen""]",Fighting horsemen
+qa_1,14,kivi2,9,1,1.0,7,"[""Catholicism"", ""Catholicism"", ""Catholicism""]",Catholicism (Christianity)
+qa_1,5,kivi2,9,1,1.0,5,"[""William the Conqueror"", ""William the Conqueror"", ""William the Conqueror""]",William the Conqueror
+qa_1,3,kivi2,9,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,13,kivi2,9,1,1.0,2,"[""Rollo"", ""Rollo"", ""Rollo""]",Rollo
+qa_1,9,kivi2,9,1,1.0,4,"[""9th century"", ""9th century"", ""9th century""]",9th century
+qa_1,2,kivi2,9,1,0.0,7,"[""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway"", ""Denmark, Iceland and Norway""]","Denmark, Iceland, Norway"
+qa_1,19,kivi2,9,1,1.0,9,"[""1060s"", ""In the 1060s"", ""In the 1060s""]",In the 1060s.
+qa_1,15,kivi2,9,1,0.0,2,"[""north"", ""the north"", ""north""]",Normandy
+qa_1,4,kivi2,9,1,1.0,5,"[""10th century"", ""the first half of the 10th century"", ""10th"", ""10th""]",10th century
+qa_1,8,kivi2,9,2,1.0,6,"[""Viking"", ""Norseman, Viking"", ""Norseman, Viking""]","Norseman, Viking"

@@ -40,8 +40,11 @@ def main():
         # 3. Dashboard with empty/missing results dir
         ([sys.executable, "dashboard.py", "--results-dir", "results_that_do_not_exist"], True),
 
-        # 4. kvstress with contradictory flags (still should not crash hard)
-        ([sys.executable, "kvstress.py", "--vector", "quant_quality_claim", "--dry-run", "--real"], False),
+        # 4. kvstress with contradictory flags (still should not crash hard).
+        #    --real wins over --dry-run, so a model that does not exist is named:
+        #    the run stops at model loading instead of starting a real GPU sweep.
+        ([sys.executable, "kvstress.py", "--vector", "quant_quality_claim", "--dry-run", "--real",
+          "--model", "kvstress-negative-test/no-such-model"], False),
 
         # 5. Paged experiment is resilient (always synthetic)
         ([sys.executable, "paged_experiment.py"], False),

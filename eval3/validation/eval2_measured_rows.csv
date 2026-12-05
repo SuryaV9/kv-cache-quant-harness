@@ -1,0 +1,159 @@
+source,file,model,gpu,dtype,context,batch,new_tokens,fitted,peak_vram_gb,n_trials
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,2048,1,16,True,6.503,1
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,2048,1,16,True,6.472,1
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,2048,1,16,True,6.455,1
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,4096,1,16,True,8.407,1
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,4096,1,16,True,8.344,1
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,4096,1,16,True,8.309,1
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,8192,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,8192,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,8192,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,4096,1,16,True,8.408,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,4096,2,16,True,10.996,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,4096,1,16,True,8.345,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,4096,2,16,True,10.872,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,4096,1,16,True,8.31,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,4096,2,16,True,10.802,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,6144,1,16,True,11.473,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,6144,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,6144,1,16,True,11.375,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,6144,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,6144,1,16,True,11.32,1
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,6144,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,16384,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,16384,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,16384,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,16384,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,16384,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,16384,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,30720,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,30720,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,30720,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,30720,2,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,30720,1,16,False,,0
+eval2_t4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,30720,2,16,False,,0
+eval2_t4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,1024,1,32,True,5.985,3
+eval2_t4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,1024,1,32,True,5.969,3
+eval2_t4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,1024,1,32,True,5.961,3
+eval2_t4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,2048,1,32,True,6.503,3
+eval2_t4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,2048,1,32,True,6.472,3
+eval2_t4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,2048,1,32,True,6.455,3
+eval2_t4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,4096,1,64,True,8.409,3
+eval2_t4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,4096,1,64,True,8.345,3
+eval2_t4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,4096,1,64,True,8.31,3
+eval2_t4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,8192,1,64,False,,0
+eval2_t4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int8,8192,1,64,False,,0
+eval2_t4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,int4,8192,1,64,False,,0
+eval2_t4_qwen3b,prefix_caching_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,Tesla T4,bf16,2048,1,32,True,6.503,3
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,2048,1,16,True,5.987,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,2048,1,16,True,5.954,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,2048,1,16,True,5.937,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,4096,1,16,True,6.213,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,4096,1,16,True,6.147,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,4096,1,16,True,6.112,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,8192,1,16,True,6.67,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,8192,1,16,True,6.539,1
+eval2_l4_qwen3b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,8192,1,16,True,6.468,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,8192,1,16,True,6.673,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,8192,4,16,True,9.413,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,8192,8,16,True,13.07,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,8192,1,16,True,6.542,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,8192,4,16,True,8.886,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,8192,8,16,True,12.015,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,8192,1,16,True,6.469,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,8192,4,16,True,8.607,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,8192,8,16,True,11.453,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,16384,1,16,True,7.586,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,16384,4,16,True,13.07,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,16384,8,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,16384,1,16,True,7.324,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,16384,4,16,True,12.015,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,16384,8,16,True,18.275,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,16384,1,16,True,7.183,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,16384,4,16,True,11.453,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,16384,8,16,True,17.15,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,24576,1,16,True,8.499,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,24576,4,16,True,16.727,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,24576,8,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,24576,1,16,True,8.104,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,24576,4,16,True,15.145,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,24576,8,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,24576,1,16,True,7.893,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,24576,4,16,True,14.301,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,24576,8,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,32768,1,16,True,9.413,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,32768,4,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,32768,8,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,32768,1,16,True,8.886,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,32768,4,16,True,18.275,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,32768,8,16,False,,0
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,32768,1,16,True,8.607,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,32768,4,16,True,17.15,1
+eval2_l4_qwen3b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,32768,8,16,False,,0
+eval2_l4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,1024,1,32,True,5.871,3
+eval2_l4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,1024,1,32,True,5.854,3
+eval2_l4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,1024,1,32,True,5.845,3
+eval2_l4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,2048,1,32,True,5.986,3
+eval2_l4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,2048,1,32,True,5.954,3
+eval2_l4_qwen3b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,2048,1,32,True,5.936,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,4096,1,64,True,6.213,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,4096,2,64,True,6.67,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,4096,1,64,True,6.147,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,4096,2,64,True,6.538,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,4096,1,64,True,6.112,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,4096,2,64,True,6.468,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,8192,1,64,True,6.67,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,8192,2,64,True,7.584,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,8192,1,64,True,6.538,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,8192,2,64,True,7.321,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,8192,1,64,True,6.468,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,8192,2,64,True,7.181,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,16384,1,64,True,7.584,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,bf16,16384,2,64,True,9.413,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,16384,1,64,True,7.321,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int8,16384,2,64,True,8.886,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,16384,1,64,True,7.181,3
+eval2_l4_qwen3b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-3B-Instruct,NVIDIA L4,int4,16384,2,64,True,8.604,3
+eval2_l4_mistral7b,systems.csv,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,bf16,4096,4,32,True,17.329,3
+eval2_l4_mistral7b,systems.csv,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int8,4096,4,32,True,16.392,3
+eval2_l4_mistral7b,systems.csv,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int4,4096,4,32,True,15.892,3
+eval2_l4_mistral7b,systems.csv,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,bf16,8192,4,32,False,,0
+eval2_l4_mistral7b,systems.csv,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int8,8192,4,32,True,19.275,3
+eval2_l4_mistral7b,systems.csv,mistralai/Mistral-7B-Instruct-v0.3,NVIDIA L4,int4,8192,4,32,True,18.275,3
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,2048,1,16,True,1.016,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,2048,1,16,True,1.005,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,2048,1,16,True,1.0,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,4096,1,16,True,1.107,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,4096,1,16,True,1.085,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,4096,1,16,True,1.073,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,8192,1,16,True,1.294,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,8192,1,16,True,1.25,1
+eval2_laptop_qwen05b,memory_crossover_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,8192,1,16,True,1.226,1
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,4096,8,16,True,2.414,1
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,4096,8,16,True,2.239,1
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,4096,8,16,True,2.145,1
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,5120,8,16,False,,0
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,5120,8,16,True,2.568,1
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,5120,8,16,True,2.451,1
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,6144,8,16,False,,0
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,6144,8,16,False,,0
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,6144,8,16,False,,0
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,8192,8,16,False,,0
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,8192,8,16,False,,0
+eval2_laptop_qwen05b,memory_crossover_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,8192,8,16,False,,0
+eval2_laptop_qwen05b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,1024,1,32,True,0.968,3
+eval2_laptop_qwen05b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,1024,1,32,True,0.962,3
+eval2_laptop_qwen05b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,1024,1,32,True,0.959,3
+eval2_laptop_qwen05b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,2048,1,32,True,1.016,3
+eval2_laptop_qwen05b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,2048,1,32,True,1.005,3
+eval2_laptop_qwen05b,quant_quality_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,2048,1,32,True,1.0,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,4096,1,64,True,1.108,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,4096,1,64,True,1.086,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,4096,1,64,True,1.075,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,8192,1,64,True,1.294,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,8192,1,64,True,1.25,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,8192,1,64,True,1.227,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,16384,1,64,True,1.668,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int8,16384,1,64,True,1.58,3
+eval2_laptop_qwen05b,quant_quality_claim_stressed.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,int4,16384,1,64,True,1.533,3
+eval2_laptop_qwen05b,prefix_caching_claim_favorable.csv,Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Ti Laptop GPU,bf16,2048,1,32,True,1.016,3

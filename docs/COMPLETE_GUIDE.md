@@ -1,256 +1,359 @@
-# kvstress — Complete Technical Documentation
+# kv-cache-quant-harness: technical guide
 
-**A stress harness that re-evaluates published KV-cache optimization claims under realistic conditions and explains the trade-offs.**
+Reference for the code: what each module does, how a measurement is taken, every command-line
+option, and the output files. For the results see `eval2_results/README.md`; for the ideas and the
+interpretation see `KV-Cache_Stress_Harness_Understanding_Guide.pdf`; for the exact steps that
+produced the results see `SESSION_RECORD.md`.
 
-Version: Evaluation 2 ready  
-License: MIT
+Contents
 
----
-
-## 1. Purpose and core idea
-
-Published KV-cache papers and blogs typically report results under favorable conditions (short context, easy prompts, uniform lengths, single request).  
-kvstress deliberately contrasts those conditions with stressed, realistic ones and records:
-
-- User-visible metrics (latency, VRAM, energy, quality)
-- System symptoms (power, clocks, utilization)
-- Phase alignment (prefill vs decode)
-- Optional kernel-level counters (occupancy, cache, DRAM)
-
-The goal is to show **where a claim holds and where it breaks**, and to give evidence for the “why”.
-
----
-
-## 2. What the harness covers
-
-| Aspect | Covered by | How it helps |
-|--------|------------|--------------|
-| Memory capacity & crossover | Sweep + `memory_crossover_claim` | Shows when INT8/INT4 becomes necessary |
-| Quality under quantization | NIAH + perplexity + failure prompts | Exposes accuracy drops hidden by short tests |
-| Fragmentation | `paged_attention_claim` (irregular lengths) | Makes PagedAttention-style savings visible |
-| Prefix / multi-turn | `prefix_caching_claim` | Measures recompute vs reuse |
-| System-level behavior | Background monitor (NVML) | Correlates power/clock changes with phases |
-| Phase structure | NVTX ranges | Labels prefill vs decode on timelines |
-| Kernel “why” | Paced ncu + PyTorch profiler | Occupancy, registers, cache, fusion effects |
-| Reproducibility | Unique run folders + meta.json | Every experiment is self-contained |
-| Open-source readiness | MIT license + citations | Safe to publish and cite |
+1. Purpose
+2. Architecture
+3. How one cell is measured
+4. Stress vectors
+5. Quality measurement
+6. Prefix-cache probe
+7. Paging model
+8. System monitor
+9. Timeline and kernel counters
+10. Comparison, assessment and dashboard
+11. Entry points and options
+12. Output files
+13. Extending the harness
+14. Requirements
+15. Limitations
+16. References
 
 ---
 
-## 3. Architecture (incremental)
+## 1. Purpose
 
-Original Eval-1 core is untouched. All new capability lives in additional modules:
+Published KV-cache results are usually measured under favorable conditions: short contexts, easy
+prompts, a stable shared prefix, uniform sequence lengths, one request at a time. The harness runs
+the same claim under those conditions and under stressed ones, and records
 
-- `kvstress.py` / `kvstress_api.py` — single entry point
-- `vectors.py` — favorable vs stressed definitions
-- `failure_prompts.py` — diverse adversarial prompts
-- `ruler_loader.py` — optional RULER samples
-- `background_monitor.py` — system sampling
-- `profiler_export.py` — NVTX + Chrome trace
-- `ncu_profile.py` / `paired_profile.py` — paced deep counters
-- `dashboard.py` — comparison charts
-- `paged_experiment.py` — fragmentation accounting
+- what the user sees: latency (prefill and decode separately), peak memory, energy, quality;
+- what the GPU was doing: power, temperature, clock, throttling, tagged by phase;
+- optionally which kernels ran and how well they used the GPU.
 
----
+The Evaluation 1 sweep (`sweep.py`, `report.py`, `feasibility.py`) is still the core. Evaluation 2
+adds the stress vectors and everything in sections 4 to 10 on top of it.
 
-## 4. Feature-by-feature
+## 2. Architecture
 
-### 4.1 Stress vectors
-**What it does:** Runs the same claim under two condition sets.  
-**Favorable:** short context, uniform lengths, easy prompts (paper-like).  
-**Stressed:** longer context, irregular lengths, hard prompts.  
-**Helps:** Directly shows whether a published claim survives realistic conditions.
+```
+kvstress.py / kvstress_api.py            entry points
+        │
+stress_runner.py ── vectors.py           one claim: favorable conditions, stressed conditions
+        │
+        ├─ background_monitor.py ── system_monitor.py      GPU samples with phase tags
+        ├─ sweep.py                                        one cell: warmup, trials, quality, CSV row
+        │     ├─ runtime.py                                load model, generate, mark prefill / decode
+        │     └─ quality.py                                needle test, early / middle / late
+        └─ prefix_stress.py                                prefix-cache probe (prefix vector only)
 
-### 4.2 Failure-oriented prompts
-**What it does:** Supplies diverse prompts (retrieval position, multi-hop, numeric precision, coreference, format, instruction).  
-**Helps:** Surfaces failure points quickly instead of relying on a single pattern.
+paged_experiment.py ── paged_accounting.py                 paging vector (accounting, no GPU)
+prompt_eval.py ── failure_prompts.py                       prompts with BF16 / INT8 / INT4
+axis_check.py                                              the same prompts with HQQ axis 1
 
-### 4.3 RULER loader (optional)
-**What it does:** Pulls a small subset of the NVIDIA RULER benchmark (multi-key, variable tracking, QA).  
-**Helps:** Adds a standard, citable long-context pressure test.  
-**Reference:** Hsieh et al., 2024, arXiv:2404.06654.
+profiler_export.py → summarize_trace.py                    timeline and its summary
+ncu_profile.py, paired_profile.py                          Nsight Compute commands
 
-### 4.4 Background system monitor
-**What it does:** Samples GPU utilization, power, temperature, SM/memory clocks in a background thread and writes CSV + commentary log.  
-**Helps:** Links user-visible latency changes to system behavior (e.g., power spike during prefill).
+claim_compare.py ← assess_why.py, visualize_deltas.py, dashboard.py, organize_and_dashboard.py
+analyze_csv.py, visualize_csv.py                           CSV summaries and monitor plots
 
-### 4.5 NVTX phase markers
-**What it does:** Inserts named ranges (`prefill`, `decode`) visible in Nsight Systems, Nsight Compute, and PyTorch traces.  
-**Helps:** Makes timelines readable and aligns kernel data with phases.
-
-### 4.6 PyTorch profiler export
-**What it does:** Writes a Chrome trace (`trace.json`) of every kernel and launch gap.  
-**Helps:** Answers “which kernels ran and how long” without full ncu overhead.
-
-### 4.7 Paced ncu helper
-**What it does:** Generates ready-to-run Nsight Compute commands for prefill or decode.  
-**Helps:** Provides the deep “why” (SM active %, registers, L1/L2, DRAM throughput).  
-**Note:** Run separately; do not compare its latency numbers to the baseline.
-
-### 4.8 Dashboard
-**What it does:** HTML report with bar charts (favorable vs stressed) and line charts over context length.  
-**Helps:** Immediate visual for presentations and faculty review.
-
-### 4.11 CUDA memory stats snapshot
-**What it does:** Calls `torch.cuda.memory_stats()` before and after generation.  
-**Helps:** Shows allocated vs reserved VRAM, peak, OOM retries, and inactive splits — direct evidence of KV-cache pressure and fragmentation.  
-**OS concept:** Allocator accounting (similar to `/proc` memory stats).  
-
-```python
-from runtime import generate_with_events_and_memory
-print(generate_with_events_and_memory(model, tok, 1024, "int8"))
+report.py ── feasibility.py, perplexity.py, plot.py        Evaluation 1 feasibility report
+config.py, environment.py                                  configuration, environment metadata
+ruler_loader.py                                            optional RULER prompts
+gpu_energy_meter.py, cpu_energy_meter.py, energy_integration.py   optional energy meters
+negative_tests.py                                          failure-path tests
 ```
 
-### Related CUDA infrastructure (not yet wired, available if needed)
-| Facility | Purpose | Overhead |
-|----------|---------|----------|
-| CUPTI Activity API | Full kernel + memcpy + alloc trace | Low–medium |
-| `torch.cuda.memory._record_memory_history()` | Allocation stack traces | Medium |
-| PyTorch profiler `profile_memory=True` | Per-op memory timeline | Medium |
-| CUPTI Event/Metric API | Hardware counters (ncu-like) | High |
+## 3. How one cell is measured
 
----
+A cell is one cache type (`bf16`, `int8`, `int4`) at one context length and batch size.
+`sweep.measure_trials` does this for each cell:
 
-## Improvement log
+1. **Warmup.** `n_warmup` runs (default 1) that are not counted.
+2. **Trials.** `n_trials` measured trials (default 3). Each trial is two generations:
+   - a prefill probe with `max_new_tokens=1`; its wall-clock time is `prefill_s` (time to first token);
+   - the full run. Its time is `latency_s`; `decode_s = latency_s − prefill_s`;
+     `decode_tok_per_s = (max_new_tokens − 1) / decode_s`. Peak memory
+     (`torch.cuda.max_memory_allocated`, in GiB) and energy (NVML total-energy counter read before
+     and after) are taken around the full run only.
+3. **Quality.** If the vector sets `measure_quality`, the needle questions are scored with the
+   needle early, in the middle and late (section 5). The monitor tags this work as `quality`.
+4. **Save.** The CSV is rewritten after every cell, so a run that is cut off keeps what it finished.
 
-| Date | Change | OS / systems concept |
-|------|--------|----------------------|
-| Eval 2 | Background monitor thread + lock + stop event | Concurrency, mutual exclusion |
-| Eval 2 | NVTX phase markers | Named ranges for tracing |
-| Eval 2 | CUDA events for TTFT/ITL | Event-based GPU synchronization |
-| Eval 2 | `torch.cuda.memory_stats()` snapshots | Allocator accounting |
-| Eval 2 | Reduced monitor commentary (only phase + throttle) | Less IO, cleaner logs |
-**What it does:** Prerequisite check, unique folder (`kvstress_YYYYMMDD_HHMMSS_<id>`), baseline + profiler + ncu commands, assessment template.  
-**Helps:** One call from Jupyter/Colab; every run is self-contained and labeled.
+An out-of-memory error marks the cell `fitted = False` and the sweep continues.
 
----
+`runtime.generate` runs every generation:
 
-## 5. API parameters (`run_kv_cache_quant_harness`)
+- greedy decoding, `min_new_tokens = max_new_tokens`, so every run produces exactly the same number
+  of tokens and cache types are compared like for like;
+- for `int8` / `int4`: `cache_implementation="quantized"`,
+  `cache_config={"backend": "hqq", "nbits": 8 or 4}`. The quantized cache keeps the newest 128 tokens
+  (`residual_length`) unquantized;
+- prefill and decode are marked inside the single generation by a logits processor
+  (`runtime._PhaseMarker`): generation calls it once per step right after the forward pass, so the
+  first call is the end of prefill. Each phase is marked as an NVTX range, a profiler range, and a
+  call to the phase hook that the monitor listens to.
+
+Other helpers in `runtime.py`: `generate_with_events` (GPU-side timing with CUDA events: TTFT and
+inter-token latency), `vram_split` (weights, added during prefill, added during decode, using the
+allocator's peak), `snapshot_memory`, `set_phase_hook`, `mark_phase`.
+
+## 4. Stress vectors
+
+`vectors.py` holds one `StressVector` per claim: `name`, `claim`, `model_id`, and two dictionaries of
+conditions, `favorable` and `stressed`.
+
+| Vector | Favorable | Stressed (defaults in `vectors.py`) |
+|---|---|---|
+| `quant_quality_claim` | contexts 1,024 and 2,048; batch 1; 32 new tokens; all needles | contexts 4,096, 8,192, 16,384; batch 1 and 2; 64 new tokens; hard needles |
+| `memory_crossover_claim` | contexts 2,048, 4,096, 8,192; batch 1 | contexts 8,192, 16,384, 32,768; batch 1, 2, 4 |
+| `prefix_caching_claim` | 2,048 tokens; 1,536 shared and stable; 8 turns | 2,048 tokens; prefix changes every turn; 8 turns |
+| `paged_attention_claim` | 4 regular sequence lengths; 16-token blocks | 12 irregular lengths; 16-token blocks |
+
+The stressed defaults are sized for a larger GPU than a T4. For the Evaluation 2 runs they were
+narrowed on the command line with `--stressed-contexts` and `--stressed-batch-sizes` so that some
+cells fit and some do not; the values used are recorded in each `*_summary.json` under
+`stressed_overrides` and listed in `eval2_results/README.md`.
+
+`stress_runner.run_favorable_vs_stressed` runs the favorable sweep, then the stressed sweep, each
+inside a `BackgroundMonitor`, and writes `<vector>_favorable.csv`, `<vector>_stressed.csv` and
+`<vector>_summary.json`. `"needles_override": "hard"` selects the multi-word and calculation needles.
+For the prefix vector it also runs the prefix-cache probe.
+
+## 5. Quality measurement
+
+**Needle test** (`quality.py`). A fact is placed in filler text and the model is asked for it. Nine
+needles in three tiers: recall (5, a short literal value), multiword (2), reasoning (2, the answer
+must be calculated from the stated facts). `score_niah_positions` scores all needles with the fact
+early, in the middle and late, and returns the three scores and their mean. The CSV columns are
+`quality_early`, `quality_middle`, `quality_late`, `quality_score`. A needle counts as answered when
+the expected value appears in the output.
+
+The three positions matter: the newest 128 tokens are never quantized, so a late needle alone reads
+only unquantized entries.
+
+**Scored prompts** (`prompt_eval.py`). Every prompt is generated once per cache type. For each the
+CSV records the output, `correct` (expected value found in the output, when one is known) and
+`matches_bf16` (output identical to the BF16 output). Sources of prompts: `--failure-prompts` (the
+eight in `failure_prompts.py`: retrieval at three positions, a two-step calculation, an exact code,
+coreference, strict JSON, a distractor instruction), `--prompt-file`, `--prompts-json`.
+
+**Perplexity** (`perplexity.py`, run from `report.py`). Teacher-forced perplexity with a running KV
+cache, BF16 against a quantized cache.
+
+**HQQ axis** (`axis_check.py`). Repeats the failure prompts with `axis_key=1, axis_value=1` in the
+cache config, the grouping axis the Transformers documentation recommends for HQQ; the library
+default is 0. Writes `results/axis1/`.
+
+**RULER** (`ruler_loader.py`, optional). Loads a small subset of the RULER benchmark as extra
+prompts. Needs the `datasets` package and network access.
+
+## 6. Prefix-cache probe
+
+`prefix_stress.run_prefix_probe` builds `num_turns` prompts of `context_len` tokens. With
+`prefix_stable=True` they share their first `shared_prefix_tokens` tokens; with `False` the prefix
+differs from its first token on every turn. For each turn it measures time to first token
+
+- without a cache: one generation over the whole prompt;
+- with the cache: the previous turn's cache is copied, cropped to the longest common token prefix
+  with the new prompt, and the model runs only over the remaining tokens.
+
+It also checks that the first generated token is the same both ways. Output:
+`<vector>_<mode>_prefix.json` with per-turn values and the means over the turns after the first
+(`mean_reused_tokens`, `mean_ttft_no_cache_s`, `mean_ttft_cached_s`, `ttft_speedup`,
+`same_first_token_all_turns`).
+
+Implementation note: in Transformers 5.x `DynamicCache.crop()` accepts only a negative argument
+(tokens to remove from the end), so the probe calls `cache.crop(-(length − reused))`.
+
+## 7. Paging model
+
+`paged_accounting.compare_continuous_vs_paged(seq_lengths, block_size, reserve_len)` counts token
+slots under two policies:
+
+- contiguous: every sequence reserves `reserve_len` slots (default: the longest sequence);
+- paged: every sequence gets `ceil(length / block_size)` blocks.
+
+Waste is `1 − used / reserved`. `paged_experiment.py` runs the favorable and stressed length sets,
+adds a block-size study (16, 64, 256, 1,024 tokens) and writes `paged_attention_claim_summary.json`.
+This is arithmetic on sequence lengths. It does not allocate GPU memory or run a serving engine.
+
+## 8. System monitor
+
+`system_monitor.SystemMonitor` reads the GPU with `nvidia-smi` (and returns synthetic values when
+there is no GPU): utilisation, memory utilisation, power, temperature, core and memory clock,
+throttle reasons.
+
+`background_monitor.BackgroundMonitor` samples it in a thread (interval 0.25 s, about three samples a
+second in practice) and writes
+
+- `monitor/<tag>_samples.csv`: one row per sample with a `phase` column (`prefill`, `decode`,
+  `quality`, `idle`);
+- `monitor/<tag>_commentary.log`: throttle changes and a per-phase summary.
+
+`stress_runner.py` connects the monitor to the generation code with `runtime.set_phase_hook`.
+`phase_summary()` gives mean power and utilisation per phase and is stored in the vector summary.
+
+Throttling is decoded from the throttle-reason bit mask that `nvidia-smi` reports: `0x4` software power cap, `0x8` hardware
+slowdown, `0x20` and `0x40` thermal slowdown, `0x80` power-brake slowdown. `0x1` (GPU idle) is not
+throttling.
+
+## 9. Timeline and kernel counters
+
+**Profiler** (`profiler_export.py`). Runs one generation under `torch.profiler` and writes a Chrome
+trace (`results/profiler/trace.json`, about 230 MB for 2,048 tokens and 32 new tokens). Open it in
+https://ui.perfetto.dev. The `prefill` and `decode` ranges appear on the CPU and GPU tracks.
+
+**Trace summary** (`summarize_trace.py`). Reduces the trace to `kernel_summary.json`: per phase, the
+range duration, the summed kernel time, the number of launches, and the share by kernel type (BF16
+GEMM, float32 GEMM, GEMV, elementwise, other), plus the ten largest kernels.
+
+**Nsight Compute** (`ncu_profile.py`). `build_command(vector, phase, dtype)` returns an `ncu` command
+that profiles a few launches of the matrix-multiply and attention kernels and collects warps active,
+registers per thread, L1 hit rate and DRAM throughput. `kvstress_api.run_ncu_separately(run_dir)`
+runs it for prefill and decode and saves `ncu/<phase>_<dtype>.csv` and `.ncu-rep`.
+`paired_profile.py` runs a baseline and prints the matching commands.
+
+Two cautions. Profiled kernels run much slower, so ncu timings are never compared with the baseline.
+And `--phase decode` only skips 8 launches, which is still inside prefill (prefill launches thousands
+of kernels); a decode-only profile needs ncu's NVTX range filter on the `decode` range.
+
+## 10. Comparison, assessment and dashboard
+
+`claim_compare.py` is the single place where favorable and stressed results are compared:
+
+- `relative_to_baseline(df)`: one row per quantized cell, measured against the BF16 cell at the same
+  context and batch: `vram_saving_pct`, `latency_overhead_pct`, `energy_overhead_pct`, `quality_drop`,
+  `only_quantized_fits`;
+- `summarize(rel)`: the mean per cache type and the cell counts;
+- `compare_conditions(fav, stressed)`: the two summaries side by side.
+
+Comparing raw averages of the two CSVs would mostly show that longer contexts are slower.
+
+`assess_why.py <folder>` writes `why_assessment.md` from the CSVs, the monitor samples and the prompt
+scores. `visualize_deltas.py <folder>` draws `<vector>_deltas.png`. `dashboard.py` writes a
+self-contained `dashboard.html` (it loads Chart.js from a CDN) and labels dry-run numbers as
+synthetic. `organize_and_dashboard.py <folder>` sorts a results folder into `raw/`, `metrics/`,
+`system/`, `plots/` and builds a dashboard there. `analyze_csv.py` and `visualize_csv.py` print and
+plot individual CSVs.
+
+## 11. Entry points and options
+
+### `stress_runner.py`
+
+| Option | Meaning |
+|---|---|
+| `--list` | print the vector names |
+| `--vector NAME` | vector to run (required unless `--list`) |
+| `--dry-run` (default) / `--real` | synthetic numbers / measured on the GPU |
+| `--model ID` | Hugging Face id or local path; replaces the model in the vector |
+| `--trials N`, `--warmup N` | measured trials (default 3) and warmup runs (default 1) per cell |
+| `--max-new-tokens N` | tokens generated per run; replaces the vector's value |
+| `--stressed-contexts A,B` | context lengths that replace the vector's stressed ones |
+| `--stressed-batch-sizes A,B` | batch sizes that replace the vector's stressed ones |
+
+### `kvstress.py`
+
+`--all` (paging experiment, the three GPU vectors, dashboard), `--vector NAME`, `--dry-run` /
+`--real`, `--dashboard`, `--dashboard-only`, `--model ID`.
+
+### `kvstress_api.run_kv_cache_quant_harness`
 
 ```python
-from kvstress_api import run_kv_cache_quant_harness
-
 run_kv_cache_quant_harness(
-    model="Qwen/Qwen2.5-3B-Instruct",   # HF Hub id or local folder
-    prompt="Explain KV cache.",         # single string
-    prompts=["p1", "p2"],               # list of strings
-    prompt_file="prompts.txt",          # one prompt per line
-    prompt_dir="my_prompts/",           # folder of .txt/.jsonl
-    dry_run=False,                      # True = synthetic, no GPU work
-    run_ncu=True,                       # separate ncu pass after baseline
-    interactive=False,                  # kept for compatibility
-)
+    prompt=None, prompt_file=None, prompt_dir=None, prompts=None,
+    model="Qwen/Qwen2.5-3B-Instruct", interactive=True, dry_run=False, run_ncu=True)
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `model` | str | `Qwen/Qwen2.5-3B-Instruct` | Any HF causal LM id **or** local path (`/path/to/model`) |
-| `prompt` | str | None | Single prompt |
-| `prompts` | list[str] | None | Multiple prompts |
-| `prompt_file` | str | None | Text file, one prompt per line |
-| `prompt_dir` | str | None | Directory of `.txt` / `.jsonl` files |
-| `dry_run` | bool | False | Skip real GPU work |
-| `run_ncu` | bool | True | Run separate ncu pass (install attempted if missing) |
-| `interactive` | bool | False | Unused (installs are automatic) |
+Installs missing packages, creates `results/kv-cache-quant-harness_<date>_<time>_<id>/`, then
 
-### Local / custom HF model
-```python
-run_kv_cache_quant_harness(
-    model="/path/to/my-custom-model",   # must contain config.json + weights
-    prompt="Your prompt here",
-)
-```
-If the model needs `trust_remote_code=True`, load it manually and use the helpers in `runtime.py`.
+- with no prompts: runs all built-in vectors (`kvstress.py --all`);
+- with prompts (`prompt`, `prompts`, `prompt_file` with one prompt per line, or `prompt_dir`): scores
+  them with `prompt_eval.py`, runs `quant_quality_claim`, and records a profiler trace.
 
-### What is recorded
-- `model_used.txt` — model id or path  
-- `prompts_used.txt` — every prompt that was supplied  
-- `baseline/`, `ncu/`, `dashboard.html`, `assessment.md`
+Then it writes `assessment.md` and `dashboard.html`, records the memory split and, with
+`run_ncu=True`, runs the Nsight Compute pass. `dry_run=True` skips all GPU work. `interactive` is
+kept for compatibility and has no effect. Entries of `prompts` may be strings or dictionaries with
+`prompt` and optionally `expected`, `id`, `category`.
 
----
+### Other scripts
 
-### 5.1 Prerequisites
-```bash
-pip install torch transformers pandas matplotlib datasets
-# optional
-pip install pynvml
-```
+| Script | Options |
+|---|---|
+| `prompt_eval.py` | `--model`, `--failure-prompts`, `--category`, `--max-samples`, `--prompt-file`, `--prompts-json`, `--dtypes`, `--max-new-tokens`, `--cache-backend`, `--out` |
+| `axis_check.py` | optional model id as the first argument |
+| `paged_experiment.py` | `--vector`, `--block-size`, `--reserve-len` |
+| `profiler_export.py` | `--model`, `--dtype`, `--context`, `--max-new`, `--out` |
+| `summarize_trace.py` | trace path, `--out` |
+| `ncu_profile.py` | `--vector`, `--phase` (`prefill` or `decode`), `--dtype` |
+| `paired_profile.py` | `--vector`, `--dtype`, `--dry-run` / `--real` |
+| `report.py` | `--model`, `--dtypes`, `--contexts`, `--batch-sizes`, `--max-new-tokens`, `--cache-backend`, `--n-warmup`, `--n-trials`, `--quality-threshold`, `--needles`, `--out-dir`, `--gpu-tag`, `--skip-quality`, `--skip-perplexity` |
+| `feasibility.py` | `--systems`, `--quality`, `--gpu`, `--model`, `--out`, `--batch`, `--baseline`, `--context`, `--quality-threshold` |
+| `assess_why.py`, `visualize_deltas.py`, `organize_and_dashboard.py`, `analyze_csv.py`, `visualize_csv.py` | results folder as the first argument (default `results`) |
+| `dashboard.py` | `--results-dir`, `--out` |
 
-### 5.2 Quick real run (recommended for Evaluation 2)
-```bash
-# On a T4 or L4
-python kvstress.py --vector quant_quality_claim --real --dashboard
-```
-or in a notebook:
-```python
-from kvstress_api import kvstress_run
-kvstress_run(interactive=False, dry_run=False)
-```
+## 12. Output files
 
-### 5.3 Three-run workflow (ncu is mandatory for the deep view)
-```bash
-# Run 1 — Baseline (what the user sees)
-python kvstress.py --vector quant_quality_claim --real --dashboard
+Everything goes to `results/` unless stated.
 
-# Run 2 — Timeline + NVTX
-python profiler_export.py --dtype int8 --context 2048 --max-new 32
+| File | Content |
+|---|---|
+| `<vector>_favorable.csv`, `<vector>_stressed.csv` | one row per cell: `model, dtype, context, batch, gpu, n_warmup, n_trials, peak_vram_gb, latency_s, energy_j, prefill_s, decode_s, decode_tok_per_s`, the `_std` columns, `fitted, quality_score, quality_early, quality_middle, quality_late` |
+| `<vector>_summary.json` | claim, model, overrides, system summary and per-phase power for each mode, paths |
+| `prefix_caching_claim_<mode>_prefix.json` | prefix probe, per turn and means |
+| `paged_attention_claim_summary.json` | waste per policy and block size |
+| `prompt_results.csv`, `prompt_scores.json` | scored prompts |
+| `axis1/` | the same with HQQ axis 1 |
+| `monitor/<vector>_<mode>_samples.csv`, `_commentary.log` | GPU samples and log |
+| `profiler/trace.json`, `profiler/kernel_summary.json` | timeline and its summary |
+| `ncu/<phase>_<dtype>.csv`, `.ncu-rep`, `ncu_commands.txt` | Nsight Compute |
+| `vram_split.json` | weights, prefill and decode memory |
+| `why_assessment.md`, `<vector>_deltas.png`, `dashboard.html` | assessment, plots, dashboard |
+| `report_<gpu>_<model>/` | Evaluation 1 report: `systems.csv`, `quality.csv`, `quality_by_position.csv`, `perplexity.csv`, plots, `feasibility_summary.*` |
 
-# Run 3 — Deep counters with ncu (mandatory)
-python ncu_profile.py --phase prefill --dtype int8
-python ncu_profile.py --phase decode --dtype int8
-# Execute the printed ncu commands. This step is required for the “why”.
-```
+`peak_vram_gb` is in GiB (1024^3 bytes) despite its name.
 
-### 5.4 Using RULER prompts
-```python
-from ruler_loader import get_ruler_prompts
-prompts = get_ruler_prompts(max_samples=6)
-# pass individual prompts to kvstress_run(prompt=...)
-```
+## 13. Extending the harness
 
-### 5.5 Output layout
-```
-results/kvstress_YYYYMMDD_HHMMSS_<id>/
-  baseline/          # CSVs, summaries
-  profiler/          # trace.json
-  ncu_commands.txt
-  monitor/           # samples.csv + commentary.log
-  assessment.md
-  dashboard.html
-  meta.json
-```
+- **A new claim.** Add a `StressVector` to `VECTORS` in `vectors.py`. If the standard sweep is enough
+  it runs as is; a claim that needs its own probe follows the pattern of `prefix_stress.py`.
+- **A new model.** Pass `--model` to `stress_runner.py`. For the cache-size formula you need its
+  number of layers, key/value heads and head size (`config.json`).
+- **A new quantization level.** Add it to `QUANT_LEVELS` in `config.py` (name → bits).
+- **Another quantizer backend.** `cache_backend` in `ExperimentConfig`; `prompt_eval.py` and
+  `report.py` accept `--cache-backend quanto`. Only `hqq` was measured.
+- **New needles or prompts.** `quality.BASE_NEEDLES`, `failure_prompts.py`, or a file passed to
+  `prompt_eval.py`.
 
----
+## 14. Requirements
 
-## 6. References and resources
+`requirements.txt`: `transformers`, `torch`, `accelerate`, `matplotlib`, `pandas`, `datasets`,
+`pynvml`, `hqq`. `accelerate` is needed for `device_map="auto"`, `hqq` for every INT8 / INT4 cell.
+An NVIDIA GPU is needed for measured runs; without one, dry runs and the paging experiment still
+work. Nsight Compute (`ncu`) is optional. The code was run with Transformers 5.x.
 
-- RULER: Hsieh et al., “RULER: What’s the Real Context Size of Your Long-Context Language Models?”, arXiv:2404.06654, 2024.  
-  Code: https://github.com/NVIDIA/RULER
-- PagedAttention / vLLM: Kwon et al., 2023.
-- KIVI (KV quantization): Liu et al., 2024.
-- SCBench: Microsoft, Hugging Face `microsoft/SCBench`.
-- LongBench: THUDM.
-- Nsight Compute / NVTX: NVIDIA documentation.
-- PyTorch Profiler: official PyTorch docs.
+## 15. Limitations
 
----
+- One model, one GPU and one quantizer backend were measured.
+- Substring scoring is lenient: a garbled answer that contains the expected word counts as correct.
+- The monitor samples about three times a second; it is not a per-token measurement.
+- Energy is the GPU's own counter; it does not include the CPU or the rest of the machine.
+- On a GPU that runs at its power cap, timing depends on temperature. Compare cells measured in the
+  same thermal state, or keep the monitor's clock column beside the timings.
+- The Nsight Compute helper does not reach decode (section 9).
+- Paging is an accounting model (section 7).
+- Dry-run values are synthetic.
 
-## 7. Limitations (set expectations)
+## 16. References
 
-- ncu is high-overhead and often unavailable on Colab; use it only for selected kernels.
-- Background monitor granularity is ~250 ms; not cycle-accurate.
-- Quality metrics (NIAH, perplexity) add significant runtime.
-- Results are comparative (favorable vs stressed) rather than absolute throughput claims.
-
----
-
-## 8. Suggested citation
-
-```bibtex
-@misc{kvstress2026,
-  title={kvstress: A Stress Harness for KV-Cache Optimization Claims},
-  year={2026}
-}
-```
-
-When using RULER samples, also cite Hsieh et al., 2024.
+- Kwon et al., "Efficient Memory Management for Large Language Model Serving with PagedAttention", SOSP 2023 (vLLM).
+- Liu et al., "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache", ICML 2024.
+- Badri and Shaji, "Half-Quadratic Quantization of Large Machine Learning Models" (HQQ), 2023.
+- Hsieh et al., "RULER: What's the Real Context Size of Your Long-Context Language Models?", arXiv:2404.06654, 2024.
+- Hugging Face Transformers documentation: KV cache strategies (quantized cache).
+- NVIDIA Nsight Compute and NVTX documentation; PyTorch Profiler documentation.

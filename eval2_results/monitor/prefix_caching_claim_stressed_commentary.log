@@ -1,0 +1,5 @@
+[22:07:29] THROTTLE: 0x0000000000000004 (sw_power_cap)
+[22:07:32] THROTTLE: 0x0000000000000004 (sw_power_cap)
+[22:08:18] Monitor stopped (166 samples)
+[22:08:18] Done: prefix_caching_claim_stressed_samples.csv (166 samples)
+[22:08:18] By phase: prefill 66.3 W / 99.6% util (n=132); decode 63.9 W / 93.2% util (n=24); idle 37.6 W / 26.1% util (n=10)

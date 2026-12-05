@@ -73,7 +73,10 @@ def assess_pair(folder: Path, claim: str) -> str:
             if only is not None and not pd.isna(only) and only > 0:
                 lines.append(f"- {cond}: BF16 ran out of memory in {int(only)} cell(s) where {dtype} still fitted")
             if oom is not None and not pd.isna(oom) and oom > 0:
-                lines.append(f"- {cond}: {dtype} itself ran out of memory in {int(oom)} cell(s)")
+                both = cell(dtype, "cells_both_oom", cond)
+                both = 0 if both is None or pd.isna(both) else int(both)
+                lines.append(f"- {cond}: {dtype} ran out of memory in {int(oom)} cell(s); "
+                             f"BF16 also ran out of memory in {both} of them")
         lines.append("")
 
     # Needle position (only present when the sweep scored quality)

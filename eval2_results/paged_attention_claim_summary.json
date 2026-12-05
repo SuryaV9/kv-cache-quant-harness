@@ -1,0 +1,36 @@
+{
+  "vector": "paged_attention_claim",
+  "claim": "Block-based paging (PagedAttention-style) reduces fragmentation from 60-80% waste to <4% and raises concurrency",
+  "favorable": {
+    "num_sequences": 4,
+    "used_tokens": 7680,
+    "block_size": 16,
+    "reserve_len": 4096,
+    "contiguous_tokens": 16384,
+    "contiguous_waste": 0.5312,
+    "paged_tokens": 7680,
+    "paged_waste": 0.0,
+    "block_size_ablation": {
+      "16": 0.0,
+      "64": 0.0,
+      "256": 0.0,
+      "1024": 0.0625
+    }
+  },
+  "stressed": {
+    "num_sequences": 12,
+    "used_tokens": 18221,
+    "block_size": 16,
+    "reserve_len": 4123,
+    "contiguous_tokens": 49476,
+    "contiguous_waste": 0.6317,
+    "paged_tokens": 18288,
+    "paged_waste": 0.0037,
+    "block_size_ablation": {
+      "16": 0.0037,
+      "64": 0.0183,
+      "256": 0.0875,
+      "1024": 0.2882
+    }
+  }
+}

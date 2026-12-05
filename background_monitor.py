@@ -113,10 +113,12 @@ class BackgroundMonitor:
         with self._lock:
             samples = list(self._monitor.samples)
         out = {}
-        for name in ("prefill", "decode", "idle"):
+        seen = {s.get("phase") for s in samples}
+        # prefill, decode, idle first; then any other phase (e.g. "quality")
+        names = [n for n in ("prefill", "decode", "idle") if n in seen]
+        names += sorted(n for n in seen if n and n not in names)
+        for name in names:
             rows = [s for s in samples if s.get("phase") == name]
-            if not rows:
-                continue
             out[name] = {
                 "samples": len(rows),
                 "power_w_mean": round(sum(r["power_w"] for r in rows) / len(rows), 1),
